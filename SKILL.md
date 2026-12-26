@@ -20,7 +20,7 @@ You are the animator: you write each move as a JSON keyframe file, render it, lo
 
 ```bash
 cp -r three-fighter ../my-fighter && cd ../my-fighter   # work in a copy, never in the skill folder
-[ -d node_modules/three ] || npm install
+[ -d node_modules/three ] && [ -d node_modules/esbuild ] || npm install
 ```
 
 All paths in this file are relative to the working copy. If a relative path fails, look for `SKILL.md` under your working directory.
@@ -88,6 +88,21 @@ node scripts/check.mjs --render out/bennu --moves "examples/bennu/moves/*.json" 
 ```
 
 Bennu uses the Quaternius "Animated Human" rig (adult proportions) plus a character file that adds a bird head and crest, two 3-bone wing chains on the chest, a 2-bone tail chain on the hips, armour, anime shading with a warm Fresnel rim, the arcade pixel-art pass, and fire effects on the active frames. Phoenix Rise has a `"launch"`, so state 240 sends Bennu into the air.
+
+## Compare sprite treatments before packing
+
+When comparing visual styles, run these commands on an existing render. The viewer uses esbuild from the project’s development dependencies.
+
+```bash
+node scripts/style_preview.mjs --render out/bennu
+node scripts/check_styles.mjs --render out/bennu
+```
+
+Open `out/bennu/styles/index.html` in a WebGL 2 browser. Pause and compare the [same contact pose](docs/images/bennu_styles.jpg) with keys 1–3. Check the wing tips, hand silhouette, planted foot, glow on the armour and visibility of the opponent through trails. Step one tick at a time with the arrow keys. Use Save PNG for matched comparisons. Check the jump apex and recovery at normal speed too.
+
+Each atlas rectangle includes eight transparent pixels per side. The axis includes the same offset. The shader clamps lookups within that rectangle. Keep this padding when changing outlines. Adjust the bloom color thresholds for a different palette.
+
+The preview samples the original 60 Hz timeline at the chosen cadence. It simulates hit-stop on the first active tick without checking collisions. The stage, hot-swapped styles, movement offsets and partner remain in the viewer. Check the packed sprites in Ikemen separately.
 
 ## Character files: rigs, looks, chains and accessories
 

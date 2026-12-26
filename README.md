@@ -43,6 +43,27 @@ cd /path/to/ikemen_copy && xvfb-run -a -s "-screen 0 1152x672x24" ./Ikemen_GO -p
 
 ![Bennu Phoenix Rise in Ikemen](docs/images/bennu_phoenix_rise_ingame.png)
 
+## Compare three styles on one sprite sheet
+
+![Bennu in Anime, Arcade and Comic at the same Wing Slash tick](docs/images/bennu_styles.jpg)
+
+After rendering Bennu, build and check the offline viewer with the development dependencies installed.
+
+```bash
+node scripts/style_preview.mjs --render out/bennu
+node scripts/check_styles.mjs --render out/bennu
+```
+
+Open `out/bennu/styles/index.html` in a WebGL 2 browser. The HTML includes Three.js and the full sheet. The builder also writes `atlas.png` and `atlas.json` for reuse. Pause with Space, step with the arrow keys and press 1, 2 or 3 to compare the same pose. Enable Sparring to see a mirrored training partner. Save PNG captures the stage at 960 × 540.
+
+| Style | Target cadence | Treatment |
+| --- | --- | --- |
+| Anime | 15 fps | Warm rim, selective bloom and five ticks of hit-stop |
+| Arcade | 24 fps | Nearest sampling, pixel snapping, CRT scanlines and four ticks of hit-stop |
+| Comic | 30 fps | Heavy ink, halftone shadows, four blue afterimages on attacks and dashes, and three ticks of hit-stop |
+
+The [presets](scripts/styles/presets.js) drive one [sprite shader](scripts/styles/sprite.glsl). Bloom uses color thresholds tuned for Bennu’s cyan cores and orange flames. Materials with similar colors can glow too. The viewer simulates motion and contact. Ikemen uses the original rendered sprites and CNS timing. To change the shading packed into the game, edit the character’s render settings, render again and repack.
+
 ## How agents use it
 
 1. Copy the skill to a working directory. **Agents work in a copy and never edit the skill folder.**

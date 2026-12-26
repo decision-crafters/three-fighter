@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Fighter · Style Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0e18;color:#f9f6eb;font-family:system-ui,sans-serif}
+main{width:min(1040px,95vw);margin:0 auto;padding:clamp(14px,3vh,36px) 0 22px}
+header,nav,footer,.controls,.timeline,.modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:18px}
+.brand,b,output,.counter{font:700 12px ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+.brand{color:#ffb451;display:flex;gap:10px;align-items:center}.brand:before{content:"";background:#ffb451;display:inline-block;width:28px;height:15px;clip-path:polygon(0 0,40% 20%,50% 45%,60% 20%,100% 0,80% 45%,50% 100%,20% 45%)}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;font-style:italic;text-transform:uppercase;margin:4px 0 0;line-height:1.1}
+button,select{appearance:none;font:600 15px system-ui;color:#e3e4ee;cursor:pointer;background:#242638;border:1px solid #383a4e;padding:10px 16px;border-radius:6px}
+button:hover,select:hover{border-color:#f9b448}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6edee8}
+button[aria-pressed=true],#play{color:#211323;background:#ffbd5f;border-color:#ffc773}
+nav button{min-width:108px}nav small{display:block;font:11px monospace;opacity:.86;margin-top:3px}
+.stage{position:relative;overflow:hidden;border-radius:10px;background:#212038;box-shadow:0 10px 50px #06071888}
+canvas{display:block;width:100%;height:auto}.stage b,.counter{position:absolute;top:15px;left:16px;color:#ffe7b6;background:#0b1024bb;padding:8px 12px;border-radius:4px;pointer-events:none}
+.counter{left:auto;right:16px;color:#f9f6eb}
+.controls{margin:18px 0 10px;justify-content:space-between}.controls button,.controls select{font-size:14px;padding:8px 13px}
+#play{min-width:84px}select{background:#242638;padding-right:17px}
+label{font-size:14px;display:flex;align-items:center;gap:6px}input{accent-color:#ffba57}
+.timeline{margin:16px 0 18px}.timeline input{flex:1;min-width:100px;cursor:pointer}
+output{min-width:158px;text-align:right;color:#ffca82}
+footer{border-top:1px solid #292c41;padding-top:14px;color:#b1b3c9;font-size:13px;justify-content:space-between}
+#message{color:#ffbd64}#message:empty{display:none}
+@media(max-width:710px){nav{width:100%}nav button{flex:1;min-width:70px;padding:6px}header{gap:14px}.stage b,.counter{font-size:10px;padding:4px;top:6px}.modes{gap:6px}.controls{gap:14px}.controls button,.controls select{padding:8px}output{font-size:10px;min-width:124px}}
+</style></head>
+<body><main>
+<header><div><div class="brand">Three Fighter &nbsp; / &nbsp; Style Lab</div><h1 id="title"></h1></div><nav aria-label="Style" id="styles"></nav></header>
+<div class="stage"><canvas width="960" height="540" aria-label="Fighter preview"></canvas><b id="effect"></b><span class="counter" id="counter"></span></div>
+<p id="message" role="status"></p>
+<div class="controls">
+<div class="modes"><button id="play">Play</button><select aria-label="Move" id="move"></select>
+<select aria-label="Playback speed" id="speed"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select></div>
+<div class="modes"><label><input id="spar" type="checkbox">Sparring</label><label><input id="impact" type="checkbox" checked>Hit-stop</label>
+<button id="save">Save PNG</button></div></div>
+<div class="timeline"><button id="prev" aria-label="Previous tick">−</button><input id="tick" type="range" min="0" max="1" value="0" aria-label="Animation tick"><button id="next" aria-label="Next tick">+</button><output id="phase"></output></div>
+<footer><span id="note"></span><span>1–3 &nbsp; Style &nbsp; · &nbsp; Space &nbsp; Play &nbsp; · &nbsp; ← → &nbsp; Tick</span></footer>
+</main><script>/* bundle */</script></body></html>
