@@ -1,13 +1,13 @@
 ---
 name: three-fighter
-description: Render a 2D fighting-game character for Ikemen GO from a CC0 rigged 3D model with headless three.js (side camera, toon or cel shading, outline, optional pixel-art post-process), add data-defined bone chains and accessories (wings, tails, crests), animate it from move JSON keyframes that you write from a text brief, compute hitboxes from projected bones, pack an Ikemen character with original character files and check it.
+description: Render a 2D fighting-game character for Ikemen GO from a CC0 rigged 3D model with headless three.js (side camera, toon or cel shading, outline, optional pixel-art post-process), add data-defined bone chains and accessories (wings, tails, crests), use design sheets to guide modeling and animate it from move JSON keyframes, compute hitboxes from projected bones, pack an Ikemen character with original character files and check it.
 ---
 
 # Three-fighter: make a 3D-rendered fighter move
 
 **Work in a copy. Never edit this skill folder.** Copy the skill to a working directory (for example `cp -r three-fighter ../my-fighter`) and run every command, and write every move or character file, inside the copy. Change the skill itself only when you mean to improve the skill.
 
-Start with the working example. Render it, look at the contact sheet, then change one thing and compare.
+For a new design or redesign, start with character art. For a move on an existing fighter, reuse its design and begin with pose references.
 You are the animator: you write each move as a JSON keyframe file, render it, look at the result, and revise.
 
 ## When to use this
@@ -20,14 +20,24 @@ You are the animator: you write each move as a JSON keyframe file, render it, lo
 
 ```bash
 cp -r three-fighter ../my-fighter && cd ../my-fighter   # work in a copy, never in the skill folder
-[ -d node_modules/three ] || npm install
+[ -d node_modules/three ] && [ -d node_modules/esbuild ] || npm install
 ```
 
 All paths in this file are relative to the working copy. If a relative path fails, look for `SKILL.md` under your working directory.
 
 Needs Node.js 22+, Python 3 with Pillow (for contact sheets and the rig debug sheet), and Chrome/Chromium (default `/usr/bin/google-chrome`, or set `CHROME_PATH`).
 
-## Working example first
+## Design the fighter before building the rig
+
+1. **Keep a baseline for redesigns.** Save the current sprites, character package and an in-game capture before changing the model. Record the engine version, stage, opponent and move.
+2. **Use existing artwork or create an original design sheet.** Include [front, side and back views](docs/art/bennu/model-turnaround.png) at matching heights, the palette, costume attachments and any asymmetry. For airborne accessories, indicate how they fold in guard.
+3. **Plan [combat poses](docs/art/bennu/combat-poses.png)** from the right-facing game camera. Show guard, horizontal contact and an airborne attack. Mark the planted foot, striking hand and wing direction. Keep the fist clear of the face.
+4. **Build and compare a few poses in Three.js.** Use the artwork for proportions, silhouette and colors. Build skinned geometry and bone attachments. Check the rig overlay for floating parts. If a pose changes striking hands, change `hit_bones` and any attached effects together.
+5. **Check at game size.** Run `python3 scripts/readability.py out` on the render directory. Review color, grayscale and silhouette alongside the artwork. Check foot contact, HUD clearance and attack reach in Ikemen GO. For comparisons, keep the match setup fixed and show matching move phases. Report remaining differences.
+
+See the [art guide](docs/character-art.md) for review criteria and sources. A visual design change is only verified after checking the export in a match.
+
+## Renderer smoke test
 
 ```bash
 mkdir -p moves && cp examples/idle.json examples/uppercut.json moves/
@@ -70,14 +80,29 @@ Common animations that were not rendered (crouch, jump, hit reactions, ...) show
 ## Second example: Bennu, with wings, tail and the pixel-art look
 
 ```bash
-mkdir -p bennu && cp examples/bennu/character.json bennu/ && cp -r examples/bennu/moves bennu/
-node scripts/render.mjs --moves "bennu/moves/*.json" --character bennu/character.json --out bennu/out
-node scripts/rig_debug.mjs --moves "bennu/moves/*.json" --character bennu/character.json --out bennu/out
-node scripts/pack.mjs --render bennu/out --ikemen /path/to/ikemen_copy --name bennu
-node scripts/check.mjs --render bennu/out --moves "bennu/moves/*.json" --character bennu/character.json --char /path/to/ikemen_copy/chars/bennu
+node scripts/render.mjs --moves "examples/bennu/moves/*.json" --character examples/bennu/character.json --out out/bennu
+node scripts/rig_debug.mjs --moves "examples/bennu/moves/*.json" --character examples/bennu/character.json --out out/bennu
+python3 scripts/readability.py out/bennu
+node scripts/pack.mjs --render out/bennu --ikemen /path/to/ikemen_copy --name bennu
+node scripts/check.mjs --render out/bennu --moves "examples/bennu/moves/*.json" --character examples/bennu/character.json --char /path/to/ikemen_copy/chars/bennu
 ```
 
-Bennu uses the Quaternius "Animated Human" rig (adult proportions) plus a character file that adds a bird head and crest, two 3-bone wing chains on the chest, a 2-bone tail chain on the hips, armour, cel shading with rim light, the arcade pixel-art pass, and fire effects on the active frames. Phoenix Rise has a `"launch"`, so state 240 sends Bennu into the air.
+Bennu uses the Quaternius "Animated Human" rig (adult proportions) plus a character file that adds a bird head and crest, two 3-bone wing chains on the chest, a 2-bone tail chain on the hips, armour, anime shading with a warm Fresnel rim, the arcade pixel-art pass, and fire effects on the active frames. Phoenix Rise has a `"launch"`, so state 240 sends Bennu into the air.
+
+## Compare sprite treatments before packing
+
+When comparing visual styles, run these commands on an existing render. The viewer uses esbuild from the project’s development dependencies.
+
+```bash
+node scripts/style_preview.mjs --render out/bennu
+node scripts/check_styles.mjs --render out/bennu
+```
+
+Open `out/bennu/styles/index.html` in a WebGL 2 browser. Pause and compare the [same contact pose](docs/images/bennu_styles.jpg) with keys 1–3. Check the wing tips, hand silhouette, planted foot, glow on the armour and visibility of the opponent through trails. Step one tick at a time with the arrow keys. Use Save PNG for matched comparisons. Check the jump apex and recovery at normal speed too.
+
+Each atlas rectangle includes eight transparent pixels per side. The axis includes the same offset. The shader clamps lookups within that rectangle. Keep this padding when changing outlines. Adjust the bloom color thresholds for a different palette.
+
+The preview samples the original 60 Hz timeline at the chosen cadence. It simulates hit-stop on the first active tick without checking collisions. The character file sets the default style. Bennu uses `"style": "marvelVsCapcom"` (Comic) over the anime-lit base render. The packer applies the Comic palette, halftone dots, ink and rim to the SFF and adds blue AfterImage trails to attack states. Style Lab buttons, bloom, playback cadence and simulated impact stay in the preview. Re-render after changing the character file and check the [packed result in Ikemen](docs/images/bennu_comic_ikemen.png).
 
 ## Character files: rigs, looks, chains and accessories
 
@@ -85,10 +110,10 @@ Pass `--character <file>` to render, rig_debug and check. The file picks the mod
 
 - **Rigs.** `assets/Traveler.glb` (KayKit Adventurers, CC0-1.0, chibi) is the default. `assets/quat_animated_human.glb` (Quaternius Animated Human, CC0-1.0, adult proportions) is the alternative; set `"model"` to it. Bone names of common rigs are mapped to the canonical names automatically.
 - **Extra bone chains.** `"chains"` adds real child bones, parent-first, for wings, tails or crests. They are posed from move JSON like body bones and accept `delay`.
-- **Accessories.** `"parts"` attaches rigid shapes (sphere, box, cylinder, cone, feather) to any bone; `"sleeves"` puts bracers or greaves on limbs.
+- **Accessories.** `"parts"` attaches rigid shapes (sphere, box, cylinder, cone, feather, plume, profile) to any bone; `"sleeves"` puts bracers or greaves on limbs.
 - **Body shaping.** `"body.thicken"` gives a heavier build; `"body.collapseHead"` hides the human head in the geometry so another head can go on, keeping the head bone at scale 1 (never shrink the head bone itself: it shrinks everything attached to it).
-- **Shading.** `"shading": { "preset": "cel" }` gives 3-band cel shading with a rim light; `"toon"` is the v1 look.
-- **Pixel art.** `"pixel": { "mode": "arcade" }` renders to a 160x120 art grid, hard alpha, limited palette, 1 px ink outline, 2x nearest upscale. `--pixel arcade|off` overrides it.
+- **Shading.** `"shading": { "preset": "cel" }` gives three bands with directional rim lighting. Use `"anime"` for screen-space ink and a Fresnel rim. Compare the same poses using `--shading cel` and `--shading anime`. Check that rim bands stay visible after quantization and check fine facial lines for flicker. Keep `"toon"` for the original style.
+- **Pixel art.** `"pixel": { "mode": "arcade" }` defaults to a 160x120 art grid, hard alpha, limited palette, 1 px ink outline, 2x nearest upscale. `--pixel arcade|off` overrides it.
 - **Effects.** `"fx"` defines named part groups that show only on keys with `"fx": "<name>"`.
 
 Always look at the rig debug sheet (`out/rig_debug_sheet.png`) after adding chains: it draws the skeleton over key and extreme poses, with chain bones in gold. Wings must stay attached to the chest and the tail to the hips.
@@ -186,7 +211,7 @@ A loop restarts from its last tick back to tick 0. If that step is much bigger t
 
 | Command | What it does |
 |---|---|
-| `node scripts/render.mjs --moves "moves/*.json" --out out [--character character.json] [--model assets/x.glb] [--shading cel\|toon] [--pixel arcade\|off] [--palette 63]` | Validates move JSON, renders every tick to indexed transparent PNGs (`out/frames/`), writes `out/frames.json` (axes, boxes, bone projections, checks, launch data), `out/contact_sheet.png`, preview GIFs and `out/render_summary.json` (ms per frame). |
+| `node scripts/render.mjs --moves "moves/*.json" --out out [--character character.json] [--model assets/x.glb] [--shading cel\|toon\|anime] [--pixel arcade\|off] [--palette 63]` | Validates move JSON, renders every tick to indexed transparent PNGs (`out/frames/`), writes `out/frames.json` (axes, boxes, bone projections, checks, launch data), `out/contact_sheet.png`, preview GIFs and `out/render_summary.json` (ms per frame). |
 | `node scripts/rig_debug.mjs --moves "moves/*.json" [--character character.json] --out out [--poses 6]` | Writes `out/rig_debug_sheet.png`: the skeleton drawn over key and extreme poses. Flags any bone scaled to zero. |
 | `node scripts/pack.mjs --render out --ikemen <copy> --name threef [--map group:action,...] [--out dir]` | Writes `<copy>/chars/threef/` with an SFF v2 built by FightForge's `writeSff`, an AIR with the rendered actions plus stance frames for common animations, and original minimal `.def`, `.cmd`, `.cns` and an empty `.snd`. No template character is copied. |
 | `node scripts/check.mjs --render out [--moves "moves/*.json"] [--character character.json] [--char <copy>/chars/threef]` | Runs the quality checks below. Exit code 1 if any FAIL. |
@@ -208,7 +233,7 @@ Hitboxes and hurtboxes are computed, not guessed: Clsn1 is a box around the proj
 ## Limits and handoff notes
 
 - Rigs: KayKit "Traveler" (CC0-1.0) is a chibi knight with short arms, so punches reach less far. Quaternius "Animated Human" (CC0-1.0) has adult proportions. Licenses are in `assets/`.
-- Traveler stands about 205 px tall in a 320x240 localcoord frame; Bennu about 215 px.
+- Traveler stands about 205 px tall in a 320x240 localcoord frame; Bennu uses a 1 px pixel grid and 0.66 uniform scale in Ikemen.
 - Sprites contain no shadows or scenery; Ikemen draws its own shadow.
 - Packed characters use original minimal logic: stand attacks on buttons, AI attacks, walk, and common states from Ikemen GO. There are no throws, crouching attacks, air attacks or specials until you add those states yourself.
 - Known-bad angles and pose measurements: `reference/rig.md`. Add your own notes there for the next artist or agent.

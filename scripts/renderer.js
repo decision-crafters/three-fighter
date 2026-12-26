@@ -1,7 +1,8 @@
-// Options arrive as query params: ?character=<json url>&shading=cel|toon&height=<px>&axis=<px>
+// Options arrive as query params: ?character=<json url>&shading=cel|toon|anime&height=<px>&axis=<px>
 const PARAMS = new URLSearchParams(location.search);
 let CHARCFG = null;
 import * as THREE from 'three';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { buildCharacter, canonicalRename } from './character.js';
 
@@ -11,13 +12,42 @@ window.CFG = CFG;
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, preserveDrawingBuffer: true });
 renderer.setSize(CFG.W * CFG.SS, CFG.H * CFG.SS, false);
 renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.NoToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 window.THREE = THREE; window.scene = scene;
 
-// Shading presets. "toon" = v1 look (one key light). "cel" = 3-band cel with key + rim + fill.
+// The anime preset uses one key and a view-dependent rim, with screen-space ink.
+let inkEffect, fresnel;
+function drawScene() {
+  (inkEffect ?? renderer).render(scene, camera);
+}
+
+function addAnimeRim(material, options) {
+  const color = new THREE.Color(options.color);
+  material.onBeforeCompile = shader => {
+    shader.uniforms.animeRimColor = { value: color };
+    shader.uniforms.animeRimStrength = { value: options.strength };
+    // Three computes normals in view space. The orthographic camera looks
+    // along -Z at every pixel. Keep the narrow band on the upper/back edge.
+    shader.fragmentShader = `
+      uniform vec3 animeRimColor;
+      uniform float animeRimStrength;
+    ` + shader.fragmentShader.replace('#include <opaque_fragment>', `
+      float grazing = 1.0 - clamp(normal.z, 0.0, 1.0);
+      float band = smoothstep(0.24, 0.31, grazing * grazing);
+      float facingLight = smoothstep(0.15, 0.42, dot(normal.xy, vec2(-0.8, 0.6)));
+      outgoingLight += animeRimColor * (animeRimStrength * band * facingLight);
+      #include <opaque_fragment>
+    `);
+  };
+}
+
 const SHADING = {
+  anime: { bands: [60, 140, 255], key: { color: 0xffffff, intensity: 2.7, pos: [-0.6, 1.2, 1] },
+           fill: { color: 0xffffff, intensity: 0.4 }, fresnel: { color: '#ffbe47', strength: 0.95 },
+           ink: { color: '#100d26', thickness: 0.006 } },
   toon: { bands: [70, 150, 255], key: { color: 0xffffff, intensity: 2.6, pos: [-0.6, 1.2, 1.0] } },
   cel: { bands: [52, 152, 255], key: { color: 0xfff4e0, intensity: 1.85, pos: [-0.7, 1.15, 0.95] },
          rim: { color: 0xffaa38, intensity: 1.35, pos: [0.45, 1.35, -1.25] }, fill: { color: 0x3a2848, intensity: 0.32 } },
@@ -30,6 +60,14 @@ window.setShading = (opt = {}) => {
   const base = SHADING[opt.preset ?? 'toon'] ?? SHADING.toon;
   const pick = (k) => (opt[k] === null ? undefined : { ...(base[k] ?? {}), ...(opt[k] ?? {}) });
   const bands = Array.isArray(opt.bands) ? opt.bands : base.bands;
+  if (bands.length !== 3 || !bands.every(b => Number.isInteger(b) && b >= 0 && b <= 255)) {
+    throw new Error('shading.bands requires three byte values');
+  }
+  const ink = pick('ink');
+  inkEffect = ink?.thickness ? new OutlineEffect(renderer, {
+    defaultThickness: ink.thickness, defaultColor: new THREE.Color(ink.color).toArray(),
+  }) : null;
+  fresnel = pick('fresnel');
   grad.image.data.set(bands); grad.needsUpdate = true;
   for (const l of lights) scene.remove(l);
   lights.length = 0;
@@ -48,6 +86,7 @@ camera.position.set(-10, 0, 0); camera.lookAt(0, 0, 0);
 window.camera = camera;
 
 const loader = new GLTFLoader();
+const restRoot = new THREE.Vector3();
 let bones = {}, rest = {}, restPos = {}, model, mixer;
 const HIDE = /Sword|Shield/i;
 
@@ -79,7 +118,8 @@ function makeOutline(mesh) {
 
 window.loadModel = async (url) => {
   if (PARAMS.get('character')) { const r = await fetch(PARAMS.get('character')); if (!r.ok) throw new Error('character config not found: ' + PARAMS.get('character')); CHARCFG = await r.json(); }
-  if (PARAMS.get('shading')) window.setShading({ preset: PARAMS.get('shading') });
+  const override = PARAMS.get('shading');
+  window.setShading(override ? { preset: override } : CHARCFG?.shading);
   return loadModelInner(url);
 };
 const loadModelInner = (url) => new Promise((res, rej) => loader.load(url, (g) => {
@@ -91,7 +131,7 @@ const loadModelInner = (url) => new Promise((res, rej) => loader.load(url, (g) =
     const src = m.material;
     m.material = new THREE.MeshToonMaterial({ map: src.map || null, color: src.color ? src.color.clone() : new THREE.Color(0xffffff), gradientMap: grad });
     if (src.map) { src.map.magFilter = THREE.NearestFilter; src.map.minFilter = THREE.NearestFilter; src.map.colorSpace = THREE.SRGBColorSpace; }
-    m.parent.add(makeOutline(m));
+    if (!inkEffect) m.parent.add(makeOutline(m));
     m.userData.keep = true;
   }
   scene.add(model);
@@ -99,16 +139,21 @@ const loadModelInner = (url) => new Promise((res, rej) => loader.load(url, (g) =
   const idle = g.animations.find(a => a.name === 'Idle') || g.animations.find(a => /(^|\|)Idle$/i.test(a.name)) || g.animations[0];
   mixer.clipAction(idle).play(); mixer.setTime(0);
   model.updateMatrixWorld(true);
+  restRoot.copy(model.position);
   canonicalRename(model, bones, {});
   window.characterReport = null;
   if (CHARCFG) {
-    if (CHARCFG.shading) window.setShading(CHARCFG.shading);
-    window.characterReport = buildCharacter(model, bones, CHARCFG, grad, makeOutline);
+    window.characterReport = buildCharacter(model, bones, CHARCFG, grad, inkEffect ? null : makeOutline);
+  }
+  if (fresnel?.strength) {
+    model.traverse(o => {
+      if (o.material?.isMeshToonMaterial) addAnimeRim(o.material, fresnel);
+    });
   }
   for (const k in bones) { rest[k] = bones[k].quaternion.clone(); restPos[k] = bones[k].position.clone(); }
   // fit camera: measure visible bounds in rest pose
   const box = new THREE.Box3();
-  model.traverse(o => { if (o.isMesh && o.visible && !o.userData.isOutline) { o.computeBoundingBox?.(); box.expandByObject(o); } });
+  model.traverseVisible(o => { if (o.isMesh && !o.userData.isOutline) { o.computeBoundingBox?.(); box.expandByObject(o); } });
   window.restBox = box;
   window.fullRestBox = box.clone();
   if (CHARCFG?.fit === 'body' && window.characterReport?.bodyBox) box.copy(window.characterReport.bodyBox);
@@ -130,7 +175,16 @@ const loadModelInner = (url) => new Promise((res, rej) => loader.load(url, (g) =
   res({ bones: Object.keys(bones), anims: window.anims, hgt, ppu, character: window.characterReport ? { chains: window.characterReport.chains, parts: window.characterReport.parts, warnings: window.characterReport.warnings } : null, shading: window.shadingInfo });
 }, undefined, rej));
 
-window.resetPose = () => { for (const k in bones) { bones[k].quaternion.copy(rest[k]); bones[k].position.copy(restPos[k]); } if (window.setFx) window.setFx(null); model.updateMatrixWorld(true); };
+
+window.resetPose = () => {
+  model.position.copy(restRoot);
+  for (const k in bones) {
+    bones[k].quaternion.copy(rest[k]);
+    bones[k].position.copy(restPos[k]);
+  }
+  if (window.setFx) window.setFx(null);
+  model.updateMatrixWorld(true);
+};
 
 // pose: { boneName: { rot: [rx, ry, rz] degrees, space: 'character' }, ... , _move: { hips: [dx, dy, dz] } }
 // character space: +X = character's left, +Y = up, +Z = forward (the way the model faces).
@@ -162,6 +216,18 @@ window.applyPose = (pose) => {
     b.updateMatrixWorld(true);
   }
   model.updateMatrixWorld(true);
+  // Align the posed skin, excluding trailing accessories and attack effects.
+  // Ikemen supplies airborne motion via the character state.
+  if (CHARCFG?.groundBody) {
+    const body = new THREE.Box3();
+    model.traverseVisible(o => {
+      if (o.isSkinnedMesh && !o.userData.isOutline) body.expandByObject(o, true);
+    });
+    if (!body.isEmpty()) {
+      model.position.y -= body.min.y;
+      model.updateMatrixWorld(true);
+    }
+  }
 };
 
 // project world point to 320x240 pixel coords
@@ -181,12 +247,12 @@ window.boneScreen = (names) => { const r = {}; for (const n of names) { const v 
 // skinned vertex bounds in screen space (accurate silhouette box)
 window.meshBounds = () => {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const v = new THREE.Vector3();
-  model.traverse(o => { if (o.isMesh && o.visible && !o.userData.isOutline && !HIDE.test(o.name)) {
+  model.traverseVisible(o => { if (o.isMesh && !o.userData.isOutline && !HIDE.test(o.name)) {
     const pos = o.geometry.attributes.position;
     for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); if (o.isSkinnedMesh) o.applyBoneTransform(i, v); o.localToWorld(v); const [x, y] = window.project(v); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } } });
   return [x0, y0, x1, y1];
 };
-window.renderPNG = () => { renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png'); };
+window.renderPNG = () => { drawScene(); return renderer.domElement.toDataURL('image/png'); };
 window.setOutline = (t) => { CFG.outline = t; };
 window.ready = true;
 window.boneNames = () => Object.keys(bones);
@@ -194,7 +260,7 @@ window.boneScales = () => { const r = {}; for (const k in bones) r[k] = bones[k]
 
 // ---- deterministic pixel readback (top-down RGBA), avoids PNG decode ----
 window.renderRGBA = () => {
-  renderer.render(scene, camera);
+  drawScene();
   const gl = renderer.getContext();
   const w = renderer.domElement.width, h = renderer.domElement.height;
   const buf = new Uint8Array(w * h * 4);
