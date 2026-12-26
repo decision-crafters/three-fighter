@@ -15,6 +15,7 @@ Full example: `examples/bennu/character.json` (Bennu on the Quaternius human).
 | `fit` | `"all"` (default): fit the whole silhouette, accessories included. `"body"`: fit the bare body, so tall accessories do not shrink the fighter (check the crest stays in frame). |
 | `camera` | `{ "targetHeight": 216, "axisX": 148, "groundY": 232 }`. `targetHeight` is the fitted height in pixels of the 320x240 frame. |
 | `shading` | See below. |
+| `style` | Optional Style Lab preset ID. Choose `marvelVsCapcom` (Comic, Bennu's default), `guiltyGear` (Anime) or `streetFighter` (Arcade). Comic also applies ink, halftone, palette and rim effects when packing, plus native attack afterimages. Other presets and omitted values keep the original export. The viewer defaults to Anime when omitted. |
 | `pixel` | Pixel-art post-process, see below. |
 | `body` | Body shaping, see below. |
 | `chains` | Extra bone chains (wings, tails, crests), see below. |

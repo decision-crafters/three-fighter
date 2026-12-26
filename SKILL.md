@@ -102,7 +102,7 @@ Open `out/bennu/styles/index.html` in a WebGL 2 browser. Pause and compare the [
 
 Each atlas rectangle includes eight transparent pixels per side. The axis includes the same offset. The shader clamps lookups within that rectangle. Keep this padding when changing outlines. Adjust the bloom color thresholds for a different palette.
 
-The preview samples the original 60 Hz timeline at the chosen cadence. It simulates hit-stop on the first active tick without checking collisions. The stage, hot-swapped styles, movement offsets and partner remain in the viewer. Check the packed sprites in Ikemen separately.
+The preview samples the original 60 Hz timeline at the chosen cadence. It simulates hit-stop on the first active tick without checking collisions. The character file sets the default style. Bennu uses `"style": "marvelVsCapcom"` (Comic) over the anime-lit base render. The packer applies the Comic palette, halftone dots, ink and rim to the SFF and adds blue AfterImage trails to attack states. Style Lab buttons, bloom, playback cadence and simulated impact stay in the preview. Re-render after changing the character file and check the [packed result in Ikemen](docs/images/bennu_comic_ikemen.png).
 
 ## Character files: rigs, looks, chains and accessories
 

@@ -211,7 +211,7 @@ async function start() {
   move = data.moves[el('move').selectedIndex];
   cursor = tick = move.active?.[0] ?? 0;
   el('tick').max = move.frames.length - 1;
-  setStyle(names[0]);
+  setStyle(data.style ?? names[0]);
   el('move').onchange = chooseMove;
   el('play').onclick = () => play(!playing);
   el('tick').oninput = () => seek(+el('tick').value);

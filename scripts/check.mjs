@@ -3,6 +3,7 @@
 // Usage: node scripts/check.mjs --render out [--moves "moves/*.json"] [--char /path/ikemen_copy/chars/threef]
 import fs from 'node:fs';
 import path from 'node:path';
+import { comicPad } from './styles/comic.mjs';
 import { readSff } from '../vendor/fightforge/sff.ts';
 import { parseArgs, validateMove, loadCharacter, chainBones } from './lib.mjs';
 
@@ -19,6 +20,9 @@ const man = JSON.parse(fs.readFileSync(mf, 'utf8'));
 const character = loadCharacter(args.character);
 const extraBones = chainBones(character);
 if (character) {
+  if (character.style || man.character?.style) {
+    add(character.style === man.character?.style, 'render uses the configured character style', character.style);
+  }
   add(true, 'character config loaded: ' + (character.name ?? args.character), (character.chains ?? []).length + ' chain(s), extra bones: ' + (extraBones.join(', ') || 'none'));
   for (const ch of character.chains ?? []) {
     const names = (ch.bones ?? []).map((b) => b.name);
@@ -73,6 +77,15 @@ if (args.char) {
   for (const ext of ['def', 'air', 'sff']) add(fs.existsSync(path.join(cdir, `${name}.${ext}`)), `character has ${name}.${ext}`);
   try {
     const sff = readSff(fs.readFileSync(path.join(cdir, `${name}.sff`)));
+    if (man.character?.style === 'marvelVsCapcom') {
+      const packed = new Map(sff.sprites.map(s => [s.group + ',' + s.image, s]));
+      const aligned = man.moves.every(m => m.frames.every(f => {
+        const s = packed.get(m.group + ',' + f.image);
+        return s && s.axisX === f.axis[0] + comicPad && s.axisY === f.axis[1] + comicPad &&
+          s.w === f.size[0] + 2 * comicPad && s.h === f.size[1] + 2 * comicPad;
+      }));
+      add(aligned, 'Comic ink padding preserves all sprite origins');
+    }
     const have = new Set(sff.sprites.map((s) => `${s.group},${s.image}`));
     if (man.ikemen?.portrait) add(have.has('9000,0'), 'lifebar portrait present in SFF');
     const air = fs.readFileSync(path.join(cdir, `${name}.air`), 'latin1');
@@ -95,6 +108,12 @@ if (args.char) {
     const cnsPath = path.join(cdir, name + '.cns');
     if (fs.existsSync(cnsPath)) {
       const cns = fs.readFileSync(cnsPath, 'latin1');
+      if (man.character?.style === 'marvelVsCapcom') {
+        for (const a of withHit) {
+          const block = cns.split('[Statedef ' + a + ']')[1]?.split('[Statedef')[0] ?? '';
+          add(/^type\s*=\s*AfterImage\s*$/im.test(block), 'Comic attack trail in state ' + a);
+        }
+      }
       const scale = man.ikemen?.scale ?? 1;
       for (const key of ['xscale', 'yscale']) {
         const value = cns.split(/\r?\n/).find(line => line.startsWith(key + ' '))?.split('=')[1];

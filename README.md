@@ -41,7 +41,9 @@ Then run the Ikemen copy headless, for example:
 cd /path/to/ikemen_copy && xvfb-run -a -s "-screen 0 1152x672x24" ./Ikemen_GO -p1 bennu -p2 kfm -s stages/stage0.def -rounds 1 -p1.ai 8 -p2.ai 8
 ```
 
-![Bennu Phoenix Rise in Ikemen](docs/images/bennu_phoenix_rise_ingame.png)
+![Bennu performing Phoenix Rise in Ikemen GO with the Comic default](docs/images/bennu_comic_ikemen.png)
+
+**Bennu defaults to Comic.** The in-game capture above shows the packed halftone shadows and blue attack trail. The earlier redesign comparison and contact sheet show the base render before the Comic pass.
 
 ## Compare three styles on one sprite sheet
 
@@ -62,7 +64,9 @@ Open `out/bennu/styles/index.html` in a WebGL 2 browser. The HTML includes Three
 | Arcade | 24 fps | Nearest sampling, pixel snapping, CRT scanlines and four ticks of hit-stop |
 | Comic | 30 fps | Heavy ink, halftone shadows, four blue afterimages on attacks and dashes, and three ticks of hit-stop |
 
-The [presets](scripts/styles/presets.js) drive one [sprite shader](scripts/styles/sprite.glsl). Bloom uses color thresholds tuned for Bennu’s cyan cores and orange flames. Materials with similar colors can glow too. The viewer simulates motion and contact. Ikemen uses the original rendered sprites and CNS timing. To change the shading packed into the game, edit the character’s render settings, render again and repack.
+The [presets](scripts/styles/presets.js) drive one [sprite shader](scripts/styles/sprite.glsl). Bloom uses color thresholds tuned for Bennu’s cyan cores and orange flames. Materials with similar colors can glow too. The viewer simulates motion and contact. The character's `style` selects the initial preview and travels with `frames.json` to the packer. Bennu uses `"style": "marvelVsCapcom"`. During packing, Comic adds ink, halftone shading, saturated colours and a cyan rim to the indexed sprites. Ikemen draws the attack trails using its AfterImage controller. Bloom and the preset playback cadence stay in the viewer. The game keeps its original timing and collision boxes.
+
+To use the previous export, remove `style` from the character file, render again and repack. Switching buttons in the viewer only changes the preview.
 
 ## How agents use it
 

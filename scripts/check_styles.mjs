@@ -53,6 +53,8 @@ try {
   await page.setContent(read('index.html').toString());
   await page.waitForFunction(() => document.querySelector('#phase').textContent || document.querySelector('#message').textContent);
   assert.deepEqual(errors, []);
+  const initial = source.character?.style ?? 'guiltyGear';
+  assert.equal(await page.getAttribute('#styles [aria-pressed=true]', 'data-name'), initial);
   const pose = await page.textContent('#phase');
   const snapshots = new Set();
   for (const p of Object.values(STYLE_PRESETS)) {

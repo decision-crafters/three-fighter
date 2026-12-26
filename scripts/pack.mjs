@@ -6,6 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeSff } from '../vendor/fightforge/sff.ts';
+import { comicSprites } from './styles/comic.mjs';
+import { STYLE_PRESETS } from './styles/presets.js';
 import { parseArgs } from './lib.mjs';
 
 const args = parseArgs(process.argv.slice(2));
@@ -49,9 +51,13 @@ const actionMoves = new Map([[0, idle]]);
 for (const mp of mappings) actionMoves.set(mp.action, mp.mv);
 
 // ---- sprites ----
+const comic = man.character?.style === 'marvelVsCapcom' ? comicSprites(man.palette) : null;
 const sprites = [];
 const load = (f) => fs.readFileSync(path.join(renderDir, f.sprite));
-const push = (group, f) => sprites.push({ group, image: f.image, axisX: f.axis[0], axisY: f.axis[1], w: f.size[0], h: f.size[1], png: load(f), pal: 0 });
+function push(group, f) {
+  const sprite = { group, image: f.image, axisX: f.axis[0], axisY: f.axis[1], w: f.size[0], h: f.size[1], png: load(f), pal: 0 };
+  sprites.push(comic ? comic.paint(sprite) : sprite);
+}
 for (const mv of man.moves) for (const f of mv.frames) push(mv.group, f);
 // actions whose number differs from the sprite group get a copy of the sprites under the action number
 for (const [a, mv] of actionMoves) if (a !== mv.group) for (const f of mv.frames) push(a, f);
@@ -59,7 +65,7 @@ if (man.ikemen?.portrait) {
   if (sprites.some(s => s.group === 9000 && s.image === 0)) throw new Error('portrait conflicts with sprite 9000,0');
   sprites.push({ group: 9000, image: 0, axisX: 0, axisY: 0, w: 25, h: 25, png: load({ sprite: man.ikemen.portrait }), pal: 0 });
 }
-const pal = man.palette.map((c) => [c[0], c[1], c[2]]);
+const pal = comic?.palette ?? man.palette;
 const sff = writeSff(sprites, [{ group: 1, item: 1, colors: pal }]);
 
 // ---- AIR ----
@@ -102,6 +108,14 @@ function attackState({ action, mv }) {
   const L = mv.launch;
   const dmg = mv.damage ?? (L ? 85 : 45);
   const lines = [`;---------------------------------------`, `; ${mv.name} (three-fighter)`, `[Statedef ${action}]`, 'type    = S', 'movetype= A', 'physics = S', 'juggle  = 5', `poweradd= ${L ? 40 : 20}`, 'ctrl = 0', 'velset = 0,0', `anim = ${action}`, 'sprpriority = 2', ''];
+  if (comic && mv.active) {
+    const count = STYLE_PRESETS.marvelVsCapcom.afterimages;
+    lines.push(
+      `[State ${action}, comic trail]`, 'type = AfterImage', 'trigger1 = Time = 0',
+      `time = ${mv.active[1] + count + 1}`, `length = ${count}`, 'timegap = 1', 'framegap = 1',
+      'palcolor = 0', 'palbright = 0,48,80', 'palcontrast = 0,120,180',
+      'paladd = 0,0,0', 'palmul = 0.5,0.65,0.82', 'trans = add1', '');
+  }
   if (L) {
     const t = L.tick ?? 5, g = L.gravity ?? 0.7;
     lines.push(

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { STYLE_PRESETS } from './styles/presets.js';
 import { encodeIndexedPng } from '../vendor/fightforge/png.ts';
 import { openSession, validateMove, sampleMove, moveLength, downscale, buildPalette, quantize, cropIdx, parseArgs, normBone, SKILL_DIR,
   loadCharacter, characterModel, chainBones, ARCADE_DEFAULTS, toGrid, inkOutline, upscaleNearest, gridPalette, parseHex } from './lib.mjs';
@@ -15,6 +16,9 @@ if (args.help || !args.moves) {
 }
 const outDir = path.resolve(String(args.out ?? 'out'));
 const character = loadCharacter(args.character);
+if (character?.style != null && !Object.hasOwn(STYLE_PRESETS, character.style)) {
+  throw new Error('Unknown character style: ' + character.style);
+}
 const extraBones = chainBones(character);
 const scale = character?.ikemen?.scale ?? 1;
 if (!Number.isFinite(scale) || scale <= 0) throw new Error('ikemen.scale must be a positive number');
@@ -142,7 +146,7 @@ for (const r of rendered) {
   const median = sorted[Math.floor(sorted.length / 2)] || 0;
   r.loopSeam = { lastTickVsFirstTickPixelDiff: +seam.toFixed(3), medianStepDiff: +median.toFixed(3), seamToStepRatio: median > 0 ? +(seam / median).toFixed(2) : (seam > 0 ? 99 : 0) };
 }
-const manifest = { ikemen: { scale }, axis: [AX, AY], frame: [cfg.W, cfg.H], palette: pal, character: character ? { name: character.name ?? null, file: path.relative(process.cwd(), character.__file), model, chains: ses.info.character?.chains ?? [] } : { model }, pixel: arcade ? { mode: 'arcade', grid: popts.grid, outline: !!popts.outline } : { mode: 'off' }, moves: [] };
+const manifest = { ikemen: { scale }, axis: [AX, AY], frame: [cfg.W, cfg.H], palette: pal, character: character ? { style: character.style, name: character.name ?? null, file: path.relative(process.cwd(), character.__file), model, chains: ses.info.character?.chains ?? [] } : { model }, pixel: arcade ? { mode: 'arcade', grid: popts.grid, outline: !!popts.outline } : { mode: 'off' }, moves: [] };
 
 function fistHead(mv, f) {
   if (!mv.active) return false;

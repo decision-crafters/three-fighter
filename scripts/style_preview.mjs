@@ -37,7 +37,7 @@ const moves = source.moves.map(({ name, group, loop, launch, active, frames }) =
   }),
 }));
 const atlas = encodeIndexedPng(width, height, pixels, source.palette);
-const data = { name: source.character?.name || 'Fighter', width, height, padding, moves };
+const data = { style: source.character?.style, name: source.character?.name || 'Fighter', width, height, padding, moves };
 const styles = path.join(SKILL_DIR, 'scripts/styles');
 const bundled = await build({
   entryPoints: [path.join(styles, 'viewer.js')], bundle: true, write: false, minify: true,
