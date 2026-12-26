@@ -1,0 +1,108 @@
+{
+  "name": "idle",
+  "group": 0,
+  "intent": "A dragon martial artist twisting into a petal strike with the tail as counterweight.",
+  "loop": true,
+  "interp": "linear",
+  "ticks": 32,
+  "delay": {
+    "tail": 2
+  },
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [7, -16, 0],
+        "head": [-4, 16, 0],
+        "upperarmr": [-8, 0, -14],
+        "lowerarmr": [-105, 0, 0],
+        "upperarml": [-67, 0, 10],
+        "lowerarml": [-29, 0, 0],
+        "upperlegl": [-43, 0, 6],
+        "lowerlegl": [50, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [23, 0, 0],
+        "footr": [-42, 0, 0],
+        "footl": [-7, 0, 0],
+        "tail": [0, 0, 0]
+      }
+    },
+    {
+      "tick": 8,
+      "phase": "inhale",
+      "bones": {
+        "chest": [9, -16, 0],
+        "head": [-6, 16, 0],
+        "upperarmr": [-4, 0, -14],
+        "lowerarmr": [-107, 0, 0],
+        "upperarml": [-71, 0, 10],
+        "lowerarml": [-26, 0, 0],
+        "upperlegl": [-44, 0, 6],
+        "lowerlegl": [52, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [24, 0, 0],
+        "footr": [-43, 0, 0],
+        "footl": [-8, 0, 0],
+        "tail": [5, 0, 0]
+      }
+    },
+    {
+      "tick": 16,
+      "phase": "set",
+      "bones": {
+        "chest": [7, -16, 0],
+        "head": [-4, 16, 0],
+        "upperarmr": [-8, 0, -14],
+        "lowerarmr": [-109, 0, 0],
+        "upperarml": [-67, 0, 10],
+        "lowerarml": [-23, 0, 0],
+        "upperlegl": [-45, 0, 6],
+        "lowerlegl": [54, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [25, 0, 0],
+        "footr": [-44, 0, 0],
+        "footl": [-9, 0, 0],
+        "tail": [0, 0, 0]
+      }
+    },
+    {
+      "tick": 24,
+      "phase": "exhale",
+      "bones": {
+        "chest": [5, -16, 0],
+        "head": [-2, 16, 0],
+        "upperarmr": [-12, 0, -14],
+        "lowerarmr": [-107, 0, 0],
+        "upperarml": [-63, 0, 10],
+        "lowerarml": [-26, 0, 0],
+        "upperlegl": [-44, 0, 6],
+        "lowerlegl": [52, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [24, 0, 0],
+        "footr": [-43, 0, 0],
+        "footl": [-8, 0, 0],
+        "tail": [-5, 0, 0]
+      }
+    },
+    {
+      "tick": 31,
+      "phase": "settle",
+      "bones": {
+        "chest": [7, -16, 0],
+        "head": [-4, 16, 0],
+        "upperarmr": [-8, 0, -14],
+        "lowerarmr": [-105, 0, 0],
+        "upperarml": [-67, 0, 10],
+        "lowerarml": [-29, 0, 0],
+        "upperlegl": [-43, 0, 6],
+        "lowerlegl": [50, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [23, 0, 0],
+        "footr": [-42, 0, 0],
+        "footl": [-7, 0, 0],
+        "tail": [0, 0, 0]
+      }
+    }
+  ]
+}

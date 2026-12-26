@@ -104,6 +104,14 @@ Each atlas rectangle includes eight transparent pixels per side. The axis includ
 
 The preview samples the original 60 Hz timeline at the chosen cadence. It simulates hit-stop on the first active tick without checking collisions. The character file sets the default style. Bennu uses `"style": "marvelVsCapcom"` (Comic) over the anime-lit base render. The packer applies the Comic palette, halftone dots, ink and rim to the SFF and adds blue AfterImage trails to attack states. Style Lab buttons, bloom, playback cadence and simulated impact stay in the preview. Re-render after changing the character file and check the [packed result in Ikemen](docs/images/bennu_comic_ikemen.png).
 
+## Test a new fighter against the examples
+
+Use the [five-fighter guide](docs/roster.md) for the full build loop and match checks. Use Kaia for glove timing, Anvil for large rigid armour and Lotus for delayed tail motion. The examples use logical button x for a normal and y for the two special moves.
+
+- For a rising kick, follow [Moon Arc](examples/sable/moves/moon_arc.json). Use the leading foot and toes in `hit_bones`. Confirm the box travels with the foot and clears on recovery. Test a miss as well as a hit.
+- For a projectile, follow [Blue Comet](examples/renzo/moves/blue_comet.json). The grounded casting move has no melee active ticks. The packer spawns a separate two-cel projectile from the projected left hand, using sprite group and action `6000 + attack action`. Keep that number free. Test at range in Ikemen.
+- Run `node scripts/check_examples.mjs` after building the five examples under `out/`. It verifies the input assignments, rising kick path, projectile cels and invalid projectile settings.
+
 ## Character files: rigs, looks, chains and accessories
 
 Pass `--character <file>` to render, rig_debug and check. The file picks the model and describes the look and the extra parts as data. Full reference: `reference/character.md`.
@@ -174,6 +182,7 @@ Always look at the rig debug sheet (`out/rig_debug_sheet.png`) after adding chai
 | `hit_radius` | Half-size of the hitbox in pixels around the hit bone (default 9). |
 | `delay` | Per-bone overlap in ticks: that bone reads the motion from N ticks earlier, so a forearm can lead and the wrist follow. Try 1-2. Works on chain bones too (wing tips, tail tip). |
 | `launch` | For rising moves: `{ "tick": 5, "x": 2.8, "y": -9.6, "gravity": 0.72 }`. Pack writes the state so the fighter becomes airborne at `tick` with this velocity (up is NEGATIVE y), falls with `gravity`, and returns to stand on landing. |
+| `projectile` | Optional `{"tick": 11, "speed": 5.5, "damage": 65}`. Use a grounded, non-looping attack with no `active` or `launch`. Tick is zero-based. Speed is positive horizontal travel per game tick. Damage is a positive integer. |
 | `damage` | Optional damage of the packed attack state. |
 
 ### Bones, parent-first, and rotation directions
@@ -235,5 +244,5 @@ Hitboxes and hurtboxes are computed, not guessed: Clsn1 is a box around the proj
 - Rigs: KayKit "Traveler" (CC0-1.0) is a chibi knight with short arms, so punches reach less far. Quaternius "Animated Human" (CC0-1.0) has adult proportions. Licenses are in `assets/`.
 - Traveler stands about 205 px tall in a 320x240 localcoord frame; Bennu uses a 1 px pixel grid and 0.66 uniform scale in Ikemen.
 - Sprites contain no shadows or scenery; Ikemen draws its own shadow.
-- Packed characters use original minimal logic: stand attacks on buttons, AI attacks, walk, and common states from Ikemen GO. There are no throws, crouching attacks, air attacks or specials until you add those states yourself.
+- Packed characters use original minimal logic: stand attacks on buttons, AI attacks, walk, and common states from Ikemen GO. The examples support grounded projectile casts and rising specials. Throws, crouching attacks and attacks initiated in midair require additional states.
 - Known-bad angles and pose measurements: `reference/rig.md`. Add your own notes there for the next artist or agent.

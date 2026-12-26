@@ -1,0 +1,214 @@
+{
+  "name": "moon_arc",
+  "group": 240,
+  "intent": "Lift off the rear foot and sweep the lead heel from waist to head height.",
+  "loop": false,
+  "interp": "step",
+  "ticks": 30,
+  "active": [6, 14],
+  "hit_bones": [
+    "footl",
+    "toesl"
+  ],
+  "hit_radius": 15,
+  "delay": {
+    "scarf": 2
+  },
+  "launch": {
+    "tick": 5,
+    "x": 3.1,
+    "y": -7.8,
+    "gravity": 0.72
+  },
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [19, -8, 0],
+        "head": [-16, 8, 0],
+        "upperarmr": [-5, 0, -14],
+        "lowerarmr": [-108, 0, 0],
+        "upperarml": [-48, 0, 10],
+        "lowerarml": [-76, 0, 0],
+        "upperlegl": [-44, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [23, 0, 0],
+        "footr": [-42, 0, 0],
+        "footl": [-11, 0, 0],
+        "scarf": [0, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 2,
+      "phase": "coil",
+      "bones": {
+        "chest": [18, -12, 0],
+        "head": [-15, 12, 0],
+        "upperarmr": [12, 0, -14],
+        "lowerarmr": [-92, 0, 0],
+        "upperarml": [-32, 0, 10],
+        "lowerarml": [-81, 0, 0],
+        "upperlegl": [-56, 0, 6],
+        "lowerlegl": [79, 0, 0],
+        "upperlegr": [22, 0, -5],
+        "lowerlegr": [58, 0, 0],
+        "footr": [-80, 0, 0],
+        "footl": [-23, 0, 0],
+        "scarf": [-10, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 5,
+      "phase": "spring",
+      "bones": {
+        "chest": [-5, -6, 0],
+        "head": [8, 6, 0],
+        "upperarmr": [-4, 0, -14],
+        "lowerarmr": [-97, 0, 0],
+        "upperarml": [-33, 0, 10],
+        "lowerarml": [-65, 0, 0],
+        "upperlegl": [-102, 0, 6],
+        "lowerlegl": [118, 0, 0],
+        "upperlegr": [1, 0, -5],
+        "lowerlegr": [15, 0, 0],
+        "footr": [-16, 0, 0],
+        "footl": [-16, 0, 0],
+        "scarf": [6, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 6,
+      "phase": "cut",
+      "bones": {
+        "chest": [-18, -7, 0],
+        "head": [21, 7, 0],
+        "upperarmr": [24, 0, -14],
+        "lowerarmr": [-51, 0, 0],
+        "upperarml": [-35, 0, 10],
+        "lowerarml": [-72, 0, 0],
+        "upperlegl": [-94, 0, 6],
+        "lowerlegl": [6, 0, 0],
+        "upperlegr": [5, 0, -5],
+        "lowerlegr": [7, 0, 0],
+        "footr": [-12, 0, 0],
+        "footl": [88, 0, 0],
+        "scarf": [-16, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": "spark"
+    },
+    {
+      "tick": 9,
+      "phase": "climb",
+      "bones": {
+        "chest": [-24, -8, 0],
+        "head": [27, 8, 0],
+        "upperarmr": [27, 0, -14],
+        "lowerarmr": [-40, 0, 0],
+        "upperarml": [-22, 0, 10],
+        "lowerarml": [-98, 0, 0],
+        "upperlegl": [-119, 0, 6],
+        "lowerlegl": [9, 0, 0],
+        "upperlegr": [20, 0, -5],
+        "lowerlegr": [12, 0, 0],
+        "footr": [-32, 0, 0],
+        "footl": [110, 0, 0],
+        "scarf": [-20, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": "spark"
+    },
+    {
+      "tick": 12,
+      "phase": "crescent",
+      "bones": {
+        "chest": [-31, -8, 0],
+        "head": [34, 8, 0],
+        "upperarmr": [25, 0, -14],
+        "lowerarmr": [-43, 0, 0],
+        "upperarml": [-20, 0, 10],
+        "lowerarml": [-94, 0, 0],
+        "upperlegl": [-136, 0, 6],
+        "lowerlegl": [8, 0, 0],
+        "upperlegr": [22, 0, -5],
+        "lowerlegr": [18, 0, 0],
+        "footr": [-40, 0, 0],
+        "footl": [128, 0, 0],
+        "scarf": [-26, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": "spark"
+    },
+    {
+      "tick": 15,
+      "phase": "tuck",
+      "bones": {
+        "chest": [-5, -6, 0],
+        "head": [8, 6, 0],
+        "upperarmr": [-4, 0, -14],
+        "lowerarmr": [-97, 0, 0],
+        "upperarml": [-33, 0, 10],
+        "lowerarml": [-65, 0, 0],
+        "upperlegl": [-102, 0, 6],
+        "lowerlegl": [118, 0, 0],
+        "upperlegr": [1, 0, -5],
+        "lowerlegr": [15, 0, 0],
+        "footr": [-16, 0, 0],
+        "footl": [-16, 0, 0],
+        "scarf": [12, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 20,
+      "phase": "drop",
+      "bones": {
+        "chest": [6, -8, 0],
+        "head": [-3, 8, 0],
+        "upperarmr": [-8, 0, -14],
+        "lowerarmr": [-85, 0, 0],
+        "upperarml": [-36, 0, 10],
+        "lowerarml": [-77, 0, 0],
+        "upperlegl": [-44, 0, 6],
+        "lowerlegl": [47, 0, 0],
+        "upperlegr": [20, 0, -5],
+        "lowerlegr": [28, 0, 0],
+        "footr": [-48, 0, 0],
+        "footl": [-3, 0, 0],
+        "scarf": [23, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 25,
+      "phase": "guard",
+      "bones": {
+        "chest": [19, -8, 0],
+        "head": [-16, 8, 0],
+        "upperarmr": [-5, 0, -14],
+        "lowerarmr": [-108, 0, 0],
+        "upperarml": [-48, 0, 10],
+        "lowerarml": [-76, 0, 0],
+        "upperlegl": [-44, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [23, 0, 0],
+        "footr": [-42, 0, 0],
+        "footl": [-11, 0, 0],
+        "scarf": [0, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    }
+  ]
+}

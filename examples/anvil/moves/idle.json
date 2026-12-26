@@ -1,0 +1,101 @@
+{
+  "name": "idle",
+  "group": 0,
+  "intent": "An industrial heavyweight winding up a piston-driven fist.",
+  "loop": true,
+  "interp": "linear",
+  "ticks": 36,
+  "delay": {},
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [12, -8, 0],
+        "head": [-9, 8, 0],
+        "upperarmr": [6, 0, -14],
+        "lowerarmr": [-96, 0, 0],
+        "upperarml": [-25, 0, 10],
+        "lowerarml": [-75, 0, 0],
+        "upperlegl": [-33, 0, 6],
+        "lowerlegl": [51, 0, 0],
+        "upperlegr": [13, 0, -5],
+        "lowerlegr": [22, 0, 0],
+        "footr": [-35, 0, 0],
+        "footl": [-18, 0, 0]
+      }
+    },
+    {
+      "tick": 9,
+      "phase": "inhale",
+      "bones": {
+        "chest": [14, -8, 0],
+        "head": [-11, 8, 0],
+        "upperarmr": [10, 0, -14],
+        "lowerarmr": [-98, 0, 0],
+        "upperarml": [-29, 0, 10],
+        "lowerarml": [-72, 0, 0],
+        "upperlegl": [-34, 0, 6],
+        "lowerlegl": [53, 0, 0],
+        "upperlegr": [13, 0, -5],
+        "lowerlegr": [23, 0, 0],
+        "footr": [-36, 0, 0],
+        "footl": [-19, 0, 0]
+      }
+    },
+    {
+      "tick": 18,
+      "phase": "set",
+      "bones": {
+        "chest": [12, -8, 0],
+        "head": [-9, 8, 0],
+        "upperarmr": [6, 0, -14],
+        "lowerarmr": [-100, 0, 0],
+        "upperarml": [-25, 0, 10],
+        "lowerarml": [-69, 0, 0],
+        "upperlegl": [-35, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [13, 0, -5],
+        "lowerlegr": [24, 0, 0],
+        "footr": [-37, 0, 0],
+        "footl": [-20, 0, 0]
+      }
+    },
+    {
+      "tick": 27,
+      "phase": "exhale",
+      "bones": {
+        "chest": [10, -8, 0],
+        "head": [-7, 8, 0],
+        "upperarmr": [2, 0, -14],
+        "lowerarmr": [-98, 0, 0],
+        "upperarml": [-21, 0, 10],
+        "lowerarml": [-72, 0, 0],
+        "upperlegl": [-34, 0, 6],
+        "lowerlegl": [53, 0, 0],
+        "upperlegr": [13, 0, -5],
+        "lowerlegr": [23, 0, 0],
+        "footr": [-36, 0, 0],
+        "footl": [-19, 0, 0]
+      }
+    },
+    {
+      "tick": 35,
+      "phase": "settle",
+      "bones": {
+        "chest": [12, -8, 0],
+        "head": [-9, 8, 0],
+        "upperarmr": [6, 0, -14],
+        "lowerarmr": [-96, 0, 0],
+        "upperarml": [-25, 0, 10],
+        "lowerarml": [-75, 0, 0],
+        "upperlegl": [-33, 0, 6],
+        "lowerlegl": [51, 0, 0],
+        "upperlegr": [13, 0, -5],
+        "lowerlegr": [22, 0, 0],
+        "footr": [-35, 0, 0],
+        "footl": [-18, 0, 0]
+      }
+    }
+  ]
+}

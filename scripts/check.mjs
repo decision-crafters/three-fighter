@@ -97,7 +97,9 @@ if (args.char) {
     const actions = [...air.matchAll(/\[Begin Action\s+(\d+)\]/gi)].map((m) => +m[1]);
     const attackActs = actions.filter((a) => a >= 200 && a < 1000);
     const withHit = attackActs.filter((a) => { const blk = air.split(new RegExp('\\[Begin Action ' + a + '\\]'))[1]?.split('[Begin Action')[0] ?? ''; return /Clsn1:/.test(blk); });
-    add(withHit.length > 0, 'at least one attack action (200-999) has a Clsn1 hitbox', withHit.length ? 'actions ' + withHit.join(', ') : 'attack actions: ' + (attackActs.join(', ') || 'none'));
+    if (man.moves.some(m => m.projectile) && !man.moves.some(m => m.active)) {
+      add(/Clsn1Default:\s*1/i.test(air), 'projectile-only fighter has an attack hitbox');
+    } else add(withHit.length > 0, 'at least one attack action (200-999) has a Clsn1 hitbox', withHit.length ? 'actions ' + withHit.join(', ') : 'attack actions: ' + (attackActs.join(', ') || 'none'));
     // rendered moves are present as actions
     for (const mv of man.moves) {
       if (mv.group === 0) continue;
@@ -113,6 +115,18 @@ if (args.char) {
           const block = cns.split('[Statedef ' + a + ']')[1]?.split('[Statedef')[0] ?? '';
           add(/^type\s*=\s*AfterImage\s*$/im.test(block), 'Comic attack trail in state ' + a);
         }
+      }
+      for (const mv of man.moves.filter(m => m.projectile)) {
+        const act = Array.isArray(mv.action) ? mv.action[0] : mv.action ?? mv.group;
+        const group = 6000 + act;
+        const block = cns.split('[Statedef ' + act + ']')[1]?.split('[Statedef')[0] ?? '';
+        const travel = air.split('[Begin Action ' + group + ']')[1]?.split('[Begin Action')[0] ?? '';
+        add(block.includes('type = Projectile') && block.includes('projanim = ' + group) &&
+          block.includes('trigger1 = Time = ' + mv.projectile.tick), mv.name + ': releases the projectile at the specified tick');
+        add(travel.includes('Clsn1Default: 1') && have.has(group + ',0') && have.has(group + ',1'),
+          mv.name + ': projectile has both cels and its own hitbox');
+        add(!block.includes('type = HitDef') && mv.frames.every(f => !f.boxes.c1.length),
+          mv.name + ': casting animation has no melee damage');
       }
       const scale = man.ikemen?.scale ?? 1;
       for (const key of ['xscale', 'yscale']) {

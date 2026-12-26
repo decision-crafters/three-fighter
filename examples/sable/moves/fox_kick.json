@@ -1,0 +1,124 @@
+{
+  "name": "fox_kick",
+  "group": 200,
+  "intent": "Chamber the front knee and extend the heel horizontally.",
+  "loop": false,
+  "interp": "step",
+  "ticks": 19,
+  "active": [5, 8],
+  "hit_bones": [
+    "footl",
+    "toesl"
+  ],
+  "hit_radius": 14,
+  "delay": {
+    "scarf": 2
+  },
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [19, -8, 0],
+        "head": [-16, 8, 0],
+        "upperarmr": [-5, 0, -14],
+        "lowerarmr": [-108, 0, 0],
+        "upperarml": [-48, 0, 10],
+        "lowerarml": [-76, 0, 0],
+        "upperlegl": [-44, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [23, 0, 0],
+        "footr": [-42, 0, 0],
+        "footl": [-11, 0, 0],
+        "scarf": [0, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 2,
+      "phase": "load",
+      "bones": {
+        "chest": [-5, -6, 0],
+        "head": [8, 6, 0],
+        "upperarmr": [-4, 0, -14],
+        "lowerarmr": [-97, 0, 0],
+        "upperarml": [-33, 0, 10],
+        "lowerarml": [-65, 0, 0],
+        "upperlegl": [-102, 0, 6],
+        "lowerlegl": [118, 0, 0],
+        "upperlegr": [1, 0, -5],
+        "lowerlegr": [15, 0, 0],
+        "footr": [-16, 0, 0],
+        "footl": [-16, 0, 0],
+        "scarf": [-8, 0, 0]
+      },
+      "hips_move": [0, 0, -0.035],
+      "fx": null
+    },
+    {
+      "tick": 5,
+      "phase": "contact",
+      "bones": {
+        "chest": [-18, -7, 0],
+        "head": [21, 7, 0],
+        "upperarmr": [24, 0, -14],
+        "lowerarmr": [-51, 0, 0],
+        "upperarml": [-35, 0, 10],
+        "lowerarml": [-72, 0, 0],
+        "upperlegl": [-94, 0, 6],
+        "lowerlegl": [6, 0, 0],
+        "upperlegr": [5, 0, -5],
+        "lowerlegr": [7, 0, 0],
+        "footr": [-12, 0, 0],
+        "footl": [88, 0, 0],
+        "scarf": [13, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": "spark"
+    },
+    {
+      "tick": 9,
+      "phase": "recoil",
+      "bones": {
+        "chest": [-5, -6, 0],
+        "head": [8, 6, 0],
+        "upperarmr": [-4, 0, -14],
+        "lowerarmr": [-97, 0, 0],
+        "upperarml": [-33, 0, 10],
+        "lowerarml": [-65, 0, 0],
+        "upperlegl": [-102, 0, 6],
+        "lowerlegl": [118, 0, 0],
+        "upperlegr": [1, 0, -5],
+        "lowerlegr": [15, 0, 0],
+        "footr": [-16, 0, 0],
+        "footl": [-16, 0, 0],
+        "scarf": [5, 0, 0]
+      },
+      "hips_move": [0, 0, 0.02],
+      "fx": null
+    },
+    {
+      "tick": 14,
+      "phase": "guard",
+      "bones": {
+        "chest": [19, -8, 0],
+        "head": [-16, 8, 0],
+        "upperarmr": [-5, 0, -14],
+        "lowerarmr": [-108, 0, 0],
+        "upperarml": [-48, 0, 10],
+        "lowerarml": [-76, 0, 0],
+        "upperlegl": [-44, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [23, 0, 0],
+        "footr": [-42, 0, 0],
+        "footl": [-11, 0, 0],
+        "scarf": [0, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    }
+  ]
+}

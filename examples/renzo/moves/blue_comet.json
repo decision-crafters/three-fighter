@@ -1,0 +1,165 @@
+{
+  "name": "blue_comet",
+  "group": 240,
+  "intent": "Charge at the waist and release a single cobalt projectile at chest level.",
+  "loop": false,
+  "interp": "step",
+  "ticks": 31,
+  "projectile": {
+    "tick": 11,
+    "speed": 5.5,
+    "damage": 65
+  },
+  "delay": {
+    "ribbon": 2
+  },
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [11, -15, 0],
+        "head": [-8, 15, 0],
+        "upperarmr": [-21, 0, -14],
+        "lowerarmr": [-94, 0, 0],
+        "upperarml": [-47, 0, 10],
+        "lowerarml": [-73, 0, 0],
+        "upperlegl": [-41, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [18, 0, -5],
+        "lowerlegr": [22, 0, 0],
+        "footr": [-40, 0, 0],
+        "footl": [-14, 0, 0],
+        "ribbon": [0, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 3,
+      "phase": "charge",
+      "bones": {
+        "chest": [4, -24, 0],
+        "head": [-1, 24, 0],
+        "upperarmr": [14, 0, -14],
+        "lowerarmr": [-98, 0, 0],
+        "upperarml": [-21, 0, 10],
+        "lowerarml": [-107, 0, 0],
+        "upperlegl": [-36, 0, 6],
+        "lowerlegl": [50, 0, 0],
+        "upperlegr": [18, 0, -5],
+        "lowerlegr": [20, 0, 0],
+        "footr": [-38, 0, 0],
+        "footl": [-14, 0, 0],
+        "ribbon": [-10, 0, 0]
+      },
+      "hips_move": [0, 0, -0.03],
+      "fx": null
+    },
+    {
+      "tick": 8,
+      "phase": "focus",
+      "bones": {
+        "chest": [6, -24, 0],
+        "head": [-3, 24, 0],
+        "upperarmr": [11, 0, -14],
+        "lowerarmr": [-76, 0, 0],
+        "upperarml": [-29, 0, 10],
+        "lowerarml": [-87, 0, 0],
+        "upperlegl": [-40, 0, 6],
+        "lowerlegl": [57, 0, 0],
+        "upperlegr": [23, 0, -5],
+        "lowerlegr": [34, 0, 0],
+        "footr": [-57, 0, 0],
+        "footl": [-17, 0, 0],
+        "ribbon": [-5, 0, 0]
+      },
+      "hips_move": [0, 0, -0.02],
+      "fx": "spark"
+    },
+    {
+      "tick": 11,
+      "phase": "release",
+      "bones": {
+        "chest": [24, -15, 0],
+        "head": [-21, 15, 0],
+        "upperarmr": [12, 0, -14],
+        "lowerarmr": [-112, 0, 0],
+        "upperarml": [-114, 0, 10],
+        "lowerarml": [6, 0, 0],
+        "upperlegl": [-38, 0, 6],
+        "lowerlegl": [39, 0, 0],
+        "upperlegr": [22, 0, -5],
+        "lowerlegr": [11, 0, 0],
+        "footr": [-33, 0, 0],
+        "footl": [-1, 0, 0],
+        "ribbon": [19, 0, 0]
+      },
+      "hips_move": [0, 0, 0.08],
+      "fx": "spark"
+    },
+    {
+      "tick": 14,
+      "phase": "push",
+      "bones": {
+        "chest": [24, -15, 0],
+        "head": [-21, 15, 0],
+        "upperarmr": [12, 0, -14],
+        "lowerarmr": [-112, 0, 0],
+        "upperarml": [-114, 0, 10],
+        "lowerarml": [6, 0, 0],
+        "upperlegl": [-38, 0, 6],
+        "lowerlegl": [39, 0, 0],
+        "upperlegr": [22, 0, -5],
+        "lowerlegr": [11, 0, 0],
+        "footr": [-33, 0, 0],
+        "footl": [-1, 0, 0],
+        "ribbon": [11, 0, 0]
+      },
+      "hips_move": [0, 0, 0.06],
+      "fx": null
+    },
+    {
+      "tick": 20,
+      "phase": "recoil",
+      "bones": {
+        "chest": [4, -24, 0],
+        "head": [-1, 24, 0],
+        "upperarmr": [14, 0, -14],
+        "lowerarmr": [-98, 0, 0],
+        "upperarml": [-21, 0, 10],
+        "lowerarml": [-107, 0, 0],
+        "upperlegl": [-36, 0, 6],
+        "lowerlegl": [50, 0, 0],
+        "upperlegr": [18, 0, -5],
+        "lowerlegr": [20, 0, 0],
+        "footr": [-38, 0, 0],
+        "footl": [-14, 0, 0],
+        "ribbon": [5, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 26,
+      "phase": "guard",
+      "bones": {
+        "chest": [11, -15, 0],
+        "head": [-8, 15, 0],
+        "upperarmr": [-21, 0, -14],
+        "lowerarmr": [-94, 0, 0],
+        "upperarml": [-47, 0, 10],
+        "lowerarml": [-73, 0, 0],
+        "upperlegl": [-41, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [18, 0, -5],
+        "lowerlegr": [22, 0, 0],
+        "footr": [-40, 0, 0],
+        "footl": [-14, 0, 0],
+        "ribbon": [0, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    }
+  ]
+}

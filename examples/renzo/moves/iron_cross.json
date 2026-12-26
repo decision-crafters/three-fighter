@@ -1,0 +1,123 @@
+{
+  "name": "iron_cross",
+  "group": 200,
+  "intent": "A flame-haired martial artist who channels cobalt fire through his lead fist.",
+  "loop": false,
+  "interp": "step",
+  "ticks": 19,
+  "active": [5, 8],
+  "hit_bones": [
+    "handl"
+  ],
+  "hit_radius": 14,
+  "delay": {
+    "ribbon": 2
+  },
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [11, -15, 0],
+        "head": [-8, 15, 0],
+        "upperarmr": [-21, 0, -14],
+        "lowerarmr": [-94, 0, 0],
+        "upperarml": [-47, 0, 10],
+        "lowerarml": [-73, 0, 0],
+        "upperlegl": [-41, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [18, 0, -5],
+        "lowerlegr": [22, 0, 0],
+        "footr": [-40, 0, 0],
+        "footl": [-14, 0, 0],
+        "ribbon": [0, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 2,
+      "phase": "load",
+      "bones": {
+        "chest": [4, -24, 0],
+        "head": [-1, 24, 0],
+        "upperarmr": [14, 0, -14],
+        "lowerarmr": [-98, 0, 0],
+        "upperarml": [-21, 0, 10],
+        "lowerarml": [-107, 0, 0],
+        "upperlegl": [-36, 0, 6],
+        "lowerlegl": [50, 0, 0],
+        "upperlegr": [18, 0, -5],
+        "lowerlegr": [20, 0, 0],
+        "footr": [-38, 0, 0],
+        "footl": [-14, 0, 0],
+        "ribbon": [-8, 0, 0]
+      },
+      "hips_move": [0, 0, -0.035],
+      "fx": null
+    },
+    {
+      "tick": 5,
+      "phase": "contact",
+      "bones": {
+        "chest": [24, -15, 0],
+        "head": [-21, 15, 0],
+        "upperarmr": [12, 0, -14],
+        "lowerarmr": [-112, 0, 0],
+        "upperarml": [-114, 0, 10],
+        "lowerarml": [6, 0, 0],
+        "upperlegl": [-38, 0, 6],
+        "lowerlegl": [39, 0, 0],
+        "upperlegr": [22, 0, -5],
+        "lowerlegr": [11, 0, 0],
+        "footr": [-33, 0, 0],
+        "footl": [-1, 0, 0],
+        "ribbon": [13, 0, 0]
+      },
+      "hips_move": [0, 0, 0.08],
+      "fx": "spark"
+    },
+    {
+      "tick": 9,
+      "phase": "recoil",
+      "bones": {
+        "chest": [15, -9, 0],
+        "head": [-12, 9, 0],
+        "upperarmr": [-5, 0, -14],
+        "lowerarmr": [-89, 0, 0],
+        "upperarml": [-66, 0, 10],
+        "lowerarml": [-36, 0, 0],
+        "upperlegl": [-36, 0, 6],
+        "lowerlegl": [45, 0, 0],
+        "upperlegr": [15, 0, -5],
+        "lowerlegr": [17, 0, 0],
+        "footr": [-32, 0, 0],
+        "footl": [-9, 0, 0],
+        "ribbon": [5, 0, 0]
+      },
+      "hips_move": [0, 0, 0.02],
+      "fx": null
+    },
+    {
+      "tick": 14,
+      "phase": "guard",
+      "bones": {
+        "chest": [11, -15, 0],
+        "head": [-8, 15, 0],
+        "upperarmr": [-21, 0, -14],
+        "lowerarmr": [-94, 0, 0],
+        "upperarml": [-47, 0, 10],
+        "lowerarml": [-73, 0, 0],
+        "upperlegl": [-41, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [18, 0, -5],
+        "lowerlegr": [22, 0, 0],
+        "footr": [-40, 0, 0],
+        "footl": [-14, 0, 0],
+        "ribbon": [0, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    }
+  ]
+}

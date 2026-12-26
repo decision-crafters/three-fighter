@@ -1,0 +1,108 @@
+{
+  "name": "idle",
+  "group": 0,
+  "intent": "A masked kick fighter balancing on the rear leg as his scarf trails behind.",
+  "loop": true,
+  "interp": "linear",
+  "ticks": 32,
+  "delay": {
+    "scarf": 2
+  },
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [19, -8, 0],
+        "head": [-16, 8, 0],
+        "upperarmr": [-5, 0, -14],
+        "lowerarmr": [-108, 0, 0],
+        "upperarml": [-48, 0, 10],
+        "lowerarml": [-76, 0, 0],
+        "upperlegl": [-44, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [23, 0, 0],
+        "footr": [-42, 0, 0],
+        "footl": [-11, 0, 0],
+        "scarf": [0, 0, 0]
+      }
+    },
+    {
+      "tick": 8,
+      "phase": "inhale",
+      "bones": {
+        "chest": [21, -8, 0],
+        "head": [-18, 8, 0],
+        "upperarmr": [-1, 0, -14],
+        "lowerarmr": [-110, 0, 0],
+        "upperarml": [-52, 0, 10],
+        "lowerarml": [-73, 0, 0],
+        "upperlegl": [-45, 0, 6],
+        "lowerlegl": [57, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [24, 0, 0],
+        "footr": [-43, 0, 0],
+        "footl": [-12, 0, 0],
+        "scarf": [5, 0, 0]
+      }
+    },
+    {
+      "tick": 16,
+      "phase": "set",
+      "bones": {
+        "chest": [19, -8, 0],
+        "head": [-16, 8, 0],
+        "upperarmr": [-5, 0, -14],
+        "lowerarmr": [-112, 0, 0],
+        "upperarml": [-48, 0, 10],
+        "lowerarml": [-70, 0, 0],
+        "upperlegl": [-46, 0, 6],
+        "lowerlegl": [59, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [25, 0, 0],
+        "footr": [-44, 0, 0],
+        "footl": [-13, 0, 0],
+        "scarf": [0, 0, 0]
+      }
+    },
+    {
+      "tick": 24,
+      "phase": "exhale",
+      "bones": {
+        "chest": [17, -8, 0],
+        "head": [-14, 8, 0],
+        "upperarmr": [-9, 0, -14],
+        "lowerarmr": [-110, 0, 0],
+        "upperarml": [-44, 0, 10],
+        "lowerarml": [-73, 0, 0],
+        "upperlegl": [-45, 0, 6],
+        "lowerlegl": [57, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [24, 0, 0],
+        "footr": [-43, 0, 0],
+        "footl": [-12, 0, 0],
+        "scarf": [-5, 0, 0]
+      }
+    },
+    {
+      "tick": 31,
+      "phase": "settle",
+      "bones": {
+        "chest": [19, -8, 0],
+        "head": [-16, 8, 0],
+        "upperarmr": [-5, 0, -14],
+        "lowerarmr": [-108, 0, 0],
+        "upperarml": [-48, 0, 10],
+        "lowerarml": [-76, 0, 0],
+        "upperlegl": [-44, 0, 6],
+        "lowerlegl": [55, 0, 0],
+        "upperlegr": [19, 0, -5],
+        "lowerlegr": [23, 0, 0],
+        "footr": [-42, 0, 0],
+        "footl": [-11, 0, 0],
+        "scarf": [0, 0, 0]
+      }
+    }
+  ]
+}

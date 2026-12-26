@@ -78,6 +78,16 @@ try {
     assert.equal(+await hit.jsonValue(), data.moves[attack].active[0]);
     await page.click('#play');
   }
+  for (const [i, m] of data.moves.entries()) {
+    if (!m.projectile) continue;
+    assert.equal(data.effects.length, 2);
+    await page.selectOption('#move', String(i));
+    assert.equal(+await page.inputValue('#tick'), m.projectile.tick);
+    const release = await page.evaluate(() => document.querySelector('canvas').toDataURL());
+    await page.click('#next');
+    const flight = await page.evaluate(() => document.querySelector('canvas').toDataURL());
+    assert.ok(release !== flight, 'Projectile should move after release');
+  }
   await page.setViewportSize({width: 390, height: 844});
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.deepEqual(errors, []);

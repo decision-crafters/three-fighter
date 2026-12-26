@@ -94,6 +94,13 @@ export function validateMove(mv, file = '', extraBones = []) {
     else for (const [b, d] of Object.entries(mv.delay)) { if (!knownBone(b, extraBones)) E(`delay: unknown bone "${b}"`); if (typeof d !== 'number' || d < 0 || d > 8) E(`delay["${b}"] must be a number of ticks between 0 and 8`); }
   }
   if (mv.intent !== undefined && typeof mv.intent !== 'string') E('"intent" must be a one-line string');
+  if (mv.projectile !== undefined) {
+    const shot = mv.projectile;
+    if (mv.active || mv.launch || mv.loop) E('projectiles require a grounded non-looping move without melee active ticks');
+    if (!Number.isInteger(shot?.tick) || shot.tick < 0 || shot.tick >= moveLength(mv)) E('projectile.tick must be inside the move');
+    if (!Number.isFinite(shot?.speed) || shot.speed <= 0) E('projectile.speed must be positive');
+    if (!Number.isInteger(shot?.damage) || shot.damage <= 0) E('projectile.damage must be a positive integer');
+  }
   if (mv.launch !== undefined) {
     const L = mv.launch;
     if (typeof L !== 'object' || Array.isArray(L)) E('"launch" must be an object { tick, x, y, gravity }');

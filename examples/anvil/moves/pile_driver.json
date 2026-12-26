@@ -1,0 +1,116 @@
+{
+  "name": "pile_driver",
+  "group": 200,
+  "intent": "An industrial heavyweight winding up a piston-driven fist.",
+  "loop": false,
+  "interp": "step",
+  "ticks": 23,
+  "active": [8, 12],
+  "hit_bones": [
+    "handl"
+  ],
+  "hit_radius": 18,
+  "delay": {},
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [12, -8, 0],
+        "head": [-9, 8, 0],
+        "upperarmr": [6, 0, -14],
+        "lowerarmr": [-96, 0, 0],
+        "upperarml": [-25, 0, 10],
+        "lowerarml": [-75, 0, 0],
+        "upperlegl": [-33, 0, 6],
+        "lowerlegl": [51, 0, 0],
+        "upperlegr": [13, 0, -5],
+        "lowerlegr": [22, 0, 0],
+        "footr": [-35, 0, 0],
+        "footl": [-18, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 5,
+      "phase": "load",
+      "bones": {
+        "chest": [4, -24, 0],
+        "head": [-1, 24, 0],
+        "upperarmr": [14, 0, -14],
+        "lowerarmr": [-98, 0, 0],
+        "upperarml": [-21, 0, 10],
+        "lowerarml": [-107, 0, 0],
+        "upperlegl": [-36, 0, 6],
+        "lowerlegl": [50, 0, 0],
+        "upperlegr": [18, 0, -5],
+        "lowerlegr": [20, 0, 0],
+        "footr": [-38, 0, 0],
+        "footl": [-14, 0, 0]
+      },
+      "hips_move": [0, 0, -0.035],
+      "fx": null
+    },
+    {
+      "tick": 8,
+      "phase": "contact",
+      "bones": {
+        "chest": [29, -15, 0],
+        "head": [-26, 15, 0],
+        "upperarmr": [12, 0, -14],
+        "lowerarmr": [-112, 0, 0],
+        "upperarml": [-117, 0, 10],
+        "lowerarml": [6, 0, 0],
+        "upperlegl": [-38, 0, 6],
+        "lowerlegl": [39, 0, 0],
+        "upperlegr": [22, 0, -5],
+        "lowerlegr": [11, 0, 0],
+        "footr": [-33, 0, 0],
+        "footl": [-1, 0, 0]
+      },
+      "hips_move": [0, 0, 0.08],
+      "fx": "spark"
+    },
+    {
+      "tick": 13,
+      "phase": "recoil",
+      "bones": {
+        "chest": [15, -9, 0],
+        "head": [-12, 9, 0],
+        "upperarmr": [-5, 0, -14],
+        "lowerarmr": [-89, 0, 0],
+        "upperarml": [-66, 0, 10],
+        "lowerarml": [-36, 0, 0],
+        "upperlegl": [-36, 0, 6],
+        "lowerlegl": [45, 0, 0],
+        "upperlegr": [15, 0, -5],
+        "lowerlegr": [17, 0, 0],
+        "footr": [-32, 0, 0],
+        "footl": [-9, 0, 0]
+      },
+      "hips_move": [0, 0, 0.02],
+      "fx": null
+    },
+    {
+      "tick": 18,
+      "phase": "guard",
+      "bones": {
+        "chest": [12, -8, 0],
+        "head": [-9, 8, 0],
+        "upperarmr": [6, 0, -14],
+        "lowerarmr": [-96, 0, 0],
+        "upperarml": [-25, 0, 10],
+        "lowerarml": [-75, 0, 0],
+        "upperlegl": [-33, 0, 6],
+        "lowerlegl": [51, 0, 0],
+        "upperlegr": [13, 0, -5],
+        "lowerlegr": [22, 0, 0],
+        "footr": [-35, 0, 0],
+        "footl": [-18, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    }
+  ]
+}

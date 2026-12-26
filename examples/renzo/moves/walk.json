@@ -1,0 +1,134 @@
+{
+  "name": "walk",
+  "intent": "Advance behind the guard, transferring weight to the lead foot and back.",
+  "group": 20,
+  "loop": true,
+  "interp": "linear",
+  "ticks": 26,
+  "delay": {
+    "ribbon": 2
+  },
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "contact_L",
+      "bones": {
+        "chest": [11, -15, 0],
+        "head": [-8, 15, 0],
+        "upperarmr": [-38.5, 0, -14],
+        "lowerarmr": [-82, 0, 0],
+        "upperarml": [-28, 0, 10],
+        "lowerarml": [-80.25, 0, 0],
+        "upperlegl": [-24, 0, 6],
+        "lowerlegl": [18, 0, 0],
+        "upperlegr": [20, 0, -5],
+        "lowerlegr": [24, 0, 0],
+        "footr": [-44, 0, 0],
+        "footl": [6, 0, 0],
+        "ribbon": [3, 0, 0]
+      },
+      "hips_move": [0, -0.008, 0]
+    },
+    {
+      "tick": 6,
+      "phase": "pass_L",
+      "bones": {
+        "chest": [11, -15, 0],
+        "head": [-8, 15, 0],
+        "upperarmr": [-38.5, 0, -14],
+        "lowerarmr": [-82, 0, 0],
+        "upperarml": [-28, 0, 10],
+        "lowerarml": [-80.25, 0, 0],
+        "upperlegl": [-6, 0, 6],
+        "lowerlegl": [14, 0, 0],
+        "upperlegr": [-8, 0, -5],
+        "lowerlegr": [42, 0, 0],
+        "footr": [-34, 0, 0],
+        "footl": [-8, 0, 0],
+        "ribbon": [-4, 0, 0]
+      },
+      "hips_move": [0, 0.01, 0]
+    },
+    {
+      "tick": 12,
+      "phase": "contact_R",
+      "bones": {
+        "chest": [11, -15, 0],
+        "head": [-8, 15, 0],
+        "upperarmr": [-38.5, 0, -14],
+        "lowerarmr": [-82, 0, 0],
+        "upperarml": [-28, 0, 10],
+        "lowerarml": [-80.25, 0, 0],
+        "upperlegl": [20, 0, 6],
+        "lowerlegl": [24, 0, 0],
+        "upperlegr": [-24, 0, -5],
+        "lowerlegr": [18, 0, 0],
+        "footr": [6, 0, 0],
+        "footl": [-44, 0, 0],
+        "ribbon": [2, 0, 0]
+      },
+      "hips_move": [0, -0.008, 0]
+    },
+    {
+      "tick": 13,
+      "phase": "plant_R",
+      "bones": {
+        "chest": [11, -15, 0],
+        "head": [-8, 15, 0],
+        "upperarmr": [-38.5, 0, -14],
+        "lowerarmr": [-82, 0, 0],
+        "upperarml": [-28, 0, 10],
+        "lowerarml": [-80.25, 0, 0],
+        "upperlegl": [20, 0, 6],
+        "lowerlegl": [24, 0, 0],
+        "upperlegr": [-24, 0, -5],
+        "lowerlegr": [18, 0, 0],
+        "footr": [6, 0, 0],
+        "footl": [-44, 0, 0],
+        "ribbon": [2, 0, 0]
+      },
+      "hips_move": [0, -0.008, 0]
+    },
+    {
+      "tick": 19,
+      "phase": "pass_R",
+      "bones": {
+        "chest": [11, -15, 0],
+        "head": [-8, 15, 0],
+        "upperarmr": [-38.5, 0, -14],
+        "lowerarmr": [-82, 0, 0],
+        "upperarml": [-28, 0, 10],
+        "lowerarml": [-80.25, 0, 0],
+        "upperlegl": [-8, 0, 6],
+        "lowerlegl": [42, 0, 0],
+        "upperlegr": [-6, 0, -5],
+        "lowerlegr": [14, 0, 0],
+        "footr": [-8, 0, 0],
+        "footl": [-34, 0, 0],
+        "ribbon": [-4, 0, 0]
+      },
+      "hips_move": [0, 0.01, 0]
+    },
+    {
+      "tick": 25,
+      "phase": "plant_L",
+      "bones": {
+        "chest": [11, -15, 0],
+        "head": [-8, 15, 0],
+        "upperarmr": [-38.5, 0, -14],
+        "lowerarmr": [-82, 0, 0],
+        "upperarml": [-28, 0, 10],
+        "lowerarml": [-80.25, 0, 0],
+        "upperlegl": [-24, 0, 6],
+        "lowerlegl": [18, 0, 0],
+        "upperlegr": [20, 0, -5],
+        "lowerlegr": [24, 0, 0],
+        "footr": [-44, 0, 0],
+        "footl": [6, 0, 0],
+        "ribbon": [3, 0, 0]
+      },
+      "hips_move": [0, -0.008, 0]
+    }
+  ],
+  "action": [20, 21]
+}

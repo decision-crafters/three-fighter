@@ -12,6 +12,12 @@ Both captures use Ikemen GO 1.0.0, the Training Room and Kung Fu Man. The redesi
 
 *Bennu (example character): idle, walk, Wing Slash and Phoenix Rise. Blue boxes are hurtboxes, red boxes are hitboxes.*
 
+## Five more examples
+
+![Kaia, Anvil, Lotus, Sable and Renzo in their packed attack poses](docs/images/five-fighters.png)
+
+Use the [roster guide](docs/roster.md) to rebuild and test five fighters. Sable's Moon Arc follows the kicking foot through a rising arc. Renzo's Blue Comet uses a separate projectile that can hit after the cast ends.
+
 ## Quickstart
 
 Needs Node.js 22+, Python 3 with Pillow, and Chrome/Chromium (`CHROME_PATH` if it is not at `/usr/bin/google-chrome`).

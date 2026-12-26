@@ -1,0 +1,108 @@
+{
+  "name": "idle",
+  "group": 0,
+  "intent": "A speed boxer snapping a yellow glove past her high guard.",
+  "loop": true,
+  "interp": "linear",
+  "ticks": 24,
+  "delay": {
+    "ponytail": 2
+  },
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [15, -9, 0],
+        "head": [-12, 9, 0],
+        "upperarmr": [-28, 0, -14],
+        "lowerarmr": [-108, 0, 0],
+        "upperarml": [-35, 0, 10],
+        "lowerarml": [-91, 0, 0],
+        "upperlegl": [-32, 0, 6],
+        "lowerlegl": [46, 0, 0],
+        "upperlegr": [14, 0, -5],
+        "lowerlegr": [18, 0, 0],
+        "footr": [-32, 0, 0],
+        "footl": [-14, 0, 0],
+        "ponytail": [0, 0, 0]
+      }
+    },
+    {
+      "tick": 6,
+      "phase": "inhale",
+      "bones": {
+        "chest": [17, -9, 0],
+        "head": [-14, 9, 0],
+        "upperarmr": [-24, 0, -14],
+        "lowerarmr": [-110, 0, 0],
+        "upperarml": [-39, 0, 10],
+        "lowerarml": [-88, 0, 0],
+        "upperlegl": [-33, 0, 6],
+        "lowerlegl": [48, 0, 0],
+        "upperlegr": [14, 0, -5],
+        "lowerlegr": [19, 0, 0],
+        "footr": [-33, 0, 0],
+        "footl": [-15, 0, 0],
+        "ponytail": [5, 0, 0]
+      }
+    },
+    {
+      "tick": 12,
+      "phase": "set",
+      "bones": {
+        "chest": [15, -9, 0],
+        "head": [-12, 9, 0],
+        "upperarmr": [-28, 0, -14],
+        "lowerarmr": [-112, 0, 0],
+        "upperarml": [-35, 0, 10],
+        "lowerarml": [-85, 0, 0],
+        "upperlegl": [-34, 0, 6],
+        "lowerlegl": [50, 0, 0],
+        "upperlegr": [14, 0, -5],
+        "lowerlegr": [20, 0, 0],
+        "footr": [-34, 0, 0],
+        "footl": [-16, 0, 0],
+        "ponytail": [0, 0, 0]
+      }
+    },
+    {
+      "tick": 18,
+      "phase": "exhale",
+      "bones": {
+        "chest": [13, -9, 0],
+        "head": [-10, 9, 0],
+        "upperarmr": [-32, 0, -14],
+        "lowerarmr": [-110, 0, 0],
+        "upperarml": [-31, 0, 10],
+        "lowerarml": [-88, 0, 0],
+        "upperlegl": [-33, 0, 6],
+        "lowerlegl": [48, 0, 0],
+        "upperlegr": [14, 0, -5],
+        "lowerlegr": [19, 0, 0],
+        "footr": [-33, 0, 0],
+        "footl": [-15, 0, 0],
+        "ponytail": [-5, 0, 0]
+      }
+    },
+    {
+      "tick": 23,
+      "phase": "settle",
+      "bones": {
+        "chest": [15, -9, 0],
+        "head": [-12, 9, 0],
+        "upperarmr": [-28, 0, -14],
+        "lowerarmr": [-108, 0, 0],
+        "upperarml": [-35, 0, 10],
+        "lowerarml": [-91, 0, 0],
+        "upperlegl": [-32, 0, 6],
+        "lowerlegl": [46, 0, 0],
+        "upperlegr": [14, 0, -5],
+        "lowerlegr": [18, 0, 0],
+        "footr": [-32, 0, 0],
+        "footl": [-14, 0, 0],
+        "ponytail": [0, 0, 0]
+      }
+    }
+  ]
+}

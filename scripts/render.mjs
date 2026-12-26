@@ -187,7 +187,7 @@ function boxesFor(mv, f) {
 
 for (const r of rendered) {
   const mv = r.mv;
-  const entry = { name: mv.name ?? path.basename(r.file, '.json'), file: r.file, intent: mv.intent ?? null, group: mv.group, action: mv.action ?? null, launch: mv.launch ?? null, loop: !!mv.loop, ticks: r.frames.length, active: mv.active ?? null, deterministic: r.deterministic, loopSeam: r.loopSeam, frames: [] };
+  const entry = { name: mv.name ?? path.basename(r.file, '.json'), file: r.file, intent: mv.intent ?? null, group: mv.group, action: mv.action ?? null, launch: mv.launch ?? null, projectile: mv.projectile, loop: !!mv.loop, ticks: r.frames.length, active: mv.active ?? null, deterministic: r.deterministic, loopSeam: r.loopSeam, frames: [] };
   r.frames.forEach((f, i) => {
     const idx = quantize(f.img, pal);
     // Ikemen's default lifebar reads SFF 9000,0. Sample the indexed idle

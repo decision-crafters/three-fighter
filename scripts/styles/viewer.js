@@ -51,13 +51,14 @@ async function start() {
       }`,
     fragmentShader,
   });
-  // One draw for the sparring partner, up to four ghosts, then the live pose.
+  // One draw for the sparring partner, up to four ghosts, the fighter and a projectile.
+  const capacity = 7;
   const plane = new THREE.PlaneGeometry();
-  const rects = new THREE.InstancedBufferAttribute(new Float32Array(6 * 4), 4);
-  const ghosts = new THREE.InstancedBufferAttribute(new Float32Array(6), 1);
+  const rects = new THREE.InstancedBufferAttribute(new Float32Array(capacity * 4), 4);
+  const ghosts = new THREE.InstancedBufferAttribute(new Float32Array(capacity), 1);
   plane.setAttribute('atlasRect', rects);
   plane.setAttribute('ghost', ghosts);
-  const actors = new THREE.InstancedMesh(plane, material, 6);
+  const actors = new THREE.InstancedMesh(plane, material, capacity);
   actors.frustumCulled = false;
   scene.add(actors);
   const composer = new EffectComposer(renderer);
@@ -128,6 +129,12 @@ async function start() {
       }
     }
     place(move.frames[tick], x, floor + lift);
+    const shot = move.projectile;
+    if (shot && tick >= shot.tick) {
+      const age = tick - shot.tick;
+      const frame = data.effects[Math.floor(age / 3) % data.effects.length];
+      place(frame, origin + 2 * (shot.origin[0] + age * shot.speed), floor - 2 * shot.origin[1]);
+    }
     rects.needsUpdate = ghosts.needsUpdate = actors.instanceMatrix.needsUpdate = true;
     composer.render();
     el('tick').value = tick;
@@ -146,7 +153,7 @@ async function start() {
   function chooseMove() {
     move = data.moves[+el('move').value];
     el('tick').max = move.frames.length - 1;
-    cursor = tick = playing ? 0 : (move.active?.[0] ?? 0);
+    cursor = tick = playing ? 0 : (move.active?.[0] ?? move.projectile?.tick ?? 0);
     elapsed = pauseLeft = rest = 0;
     draw();
   }
@@ -185,7 +192,7 @@ async function start() {
         advance();
         elapsed--;
         if (wasFrozen || pauseLeft || cadence(cursor) !== cadence(old) ||
-            (cursor === 0 && old !== 0) || cursor === move.active?.[0]) {
+            (cursor === 0 && old !== 0) || cursor === move.active?.[0] || cursor === move.projectile?.tick) {
           tick = cursor;
           dirty = true;
         }
@@ -209,7 +216,7 @@ async function start() {
   data.moves.forEach((m, index) => el('move').add(new Option(clean(m.name), index)));
   el('move').selectedIndex = Math.max(0, data.moves.findIndex(m => m.active && !m.launch));
   move = data.moves[el('move').selectedIndex];
-  cursor = tick = move.active?.[0] ?? 0;
+  cursor = tick = move.active?.[0] ?? move.projectile?.tick ?? 0;
   el('tick').max = move.frames.length - 1;
   setStyle(data.style ?? names[0]);
   el('move').onchange = chooseMove;

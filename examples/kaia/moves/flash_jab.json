@@ -1,0 +1,123 @@
+{
+  "name": "flash_jab",
+  "group": 200,
+  "intent": "A speed boxer snapping a yellow glove past her high guard.",
+  "loop": false,
+  "interp": "step",
+  "ticks": 16,
+  "active": [3, 5],
+  "hit_bones": [
+    "handl"
+  ],
+  "hit_radius": 14,
+  "delay": {
+    "ponytail": 2
+  },
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [15, -9, 0],
+        "head": [-12, 9, 0],
+        "upperarmr": [-28, 0, -14],
+        "lowerarmr": [-108, 0, 0],
+        "upperarml": [-35, 0, 10],
+        "lowerarml": [-91, 0, 0],
+        "upperlegl": [-32, 0, 6],
+        "lowerlegl": [46, 0, 0],
+        "upperlegr": [14, 0, -5],
+        "lowerlegr": [18, 0, 0],
+        "footr": [-32, 0, 0],
+        "footl": [-14, 0, 0],
+        "ponytail": [0, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    },
+    {
+      "tick": 1,
+      "phase": "load",
+      "bones": {
+        "chest": [4, -24, 0],
+        "head": [-1, 24, 0],
+        "upperarmr": [14, 0, -14],
+        "lowerarmr": [-98, 0, 0],
+        "upperarml": [-21, 0, 10],
+        "lowerarml": [-107, 0, 0],
+        "upperlegl": [-36, 0, 6],
+        "lowerlegl": [50, 0, 0],
+        "upperlegr": [18, 0, -5],
+        "lowerlegr": [20, 0, 0],
+        "footr": [-38, 0, 0],
+        "footl": [-14, 0, 0],
+        "ponytail": [-8, 0, 0]
+      },
+      "hips_move": [0, 0, -0.035],
+      "fx": null
+    },
+    {
+      "tick": 3,
+      "phase": "contact",
+      "bones": {
+        "chest": [19, -15, 0],
+        "head": [-16, 15, 0],
+        "upperarmr": [-19, 0, -14],
+        "lowerarmr": [-112, 0, 0],
+        "upperarml": [-111, 0, 10],
+        "lowerarml": [6, 0, 0],
+        "upperlegl": [-38, 0, 6],
+        "lowerlegl": [39, 0, 0],
+        "upperlegr": [22, 0, -5],
+        "lowerlegr": [11, 0, 0],
+        "footr": [-33, 0, 0],
+        "footl": [-1, 0, 0],
+        "ponytail": [13, 0, 0]
+      },
+      "hips_move": [0, 0, 0.08],
+      "fx": "spark"
+    },
+    {
+      "tick": 6,
+      "phase": "recoil",
+      "bones": {
+        "chest": [15, -9, 0],
+        "head": [-12, 9, 0],
+        "upperarmr": [-5, 0, -14],
+        "lowerarmr": [-89, 0, 0],
+        "upperarml": [-66, 0, 10],
+        "lowerarml": [-36, 0, 0],
+        "upperlegl": [-36, 0, 6],
+        "lowerlegl": [45, 0, 0],
+        "upperlegr": [15, 0, -5],
+        "lowerlegr": [17, 0, 0],
+        "footr": [-32, 0, 0],
+        "footl": [-9, 0, 0],
+        "ponytail": [5, 0, 0]
+      },
+      "hips_move": [0, 0, 0.02],
+      "fx": null
+    },
+    {
+      "tick": 11,
+      "phase": "guard",
+      "bones": {
+        "chest": [15, -9, 0],
+        "head": [-12, 9, 0],
+        "upperarmr": [-28, 0, -14],
+        "lowerarmr": [-108, 0, 0],
+        "upperarml": [-35, 0, 10],
+        "lowerarml": [-91, 0, 0],
+        "upperlegl": [-32, 0, 6],
+        "lowerlegl": [46, 0, 0],
+        "upperlegr": [14, 0, -5],
+        "lowerlegr": [18, 0, 0],
+        "footr": [-32, 0, 0],
+        "footl": [-14, 0, 0],
+        "ponytail": [0, 0, 0]
+      },
+      "hips_move": [0, 0, 0],
+      "fx": null
+    }
+  ]
+}
