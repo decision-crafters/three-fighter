@@ -4,6 +4,10 @@ Agent skill: build Ikemen GO fighter sprites from a rigged three.js model — mo
 
 An AI agent (or a person) reads [`SKILL.md`](SKILL.md), writes each move as a JSON keyframe file from a text brief, renders it with headless three.js, looks at the contact sheet, and revises. Hitboxes and hurtboxes are computed from the projected bone positions, and the result is packed into an Ikemen GO character folder.
 
+![Bennu before and after in Ikemen GO](docs/images/bennu_comparison.png)
+
+Both captures use Ikemen GO 1.0.0, the Training Room and Kung Fu Man. The redesign combines changes to geometry, poses, lighting and game scale. See the [turnaround](docs/art/bennu/model-turnaround.png), [combat poses](docs/art/bennu/combat-poses.png) and [art guide](docs/character-art.md).
+
 ![Bennu contact sheet](docs/images/bennu_contact_sheet.png)
 
 *Bennu (example character): idle, walk, Wing Slash and Phoenix Rise. Blue boxes are hurtboxes, red boxes are hitboxes.*
@@ -23,11 +27,12 @@ node scripts/render.mjs --moves "moves/*.json" --out out
 node scripts/pack.mjs --render out --ikemen /path/to/ikemen_copy --name threef
 node scripts/check.mjs --render out --moves "moves/*.json" --char /path/to/ikemen_copy/chars/threef
 
-# example character: Bennu, Quaternius human + wings, tail, cel shading, pixel-art pass
-mkdir -p bennu && cp examples/bennu/character.json bennu/ && cp -r examples/bennu/moves bennu/
-node scripts/render.mjs --moves "bennu/moves/*.json" --character bennu/character.json --out bennu/out
-node scripts/rig_debug.mjs --moves "bennu/moves/*.json" --character bennu/character.json --out bennu/out
-node scripts/pack.mjs --render bennu/out --ikemen /path/to/ikemen_copy --name bennu
+# example character: Bennu, Quaternius human + wings, tail, anime shading, pixel-art pass
+node scripts/render.mjs --moves "examples/bennu/moves/*.json" --character examples/bennu/character.json --out out/bennu
+node scripts/rig_debug.mjs --moves "examples/bennu/moves/*.json" --character examples/bennu/character.json --out out/bennu
+python3 scripts/readability.py out/bennu
+node scripts/pack.mjs --render out/bennu --ikemen /path/to/ikemen_copy --name bennu
+node scripts/check.mjs --render out/bennu --character examples/bennu/character.json --moves "examples/bennu/moves/*.json" --char /path/to/ikemen_copy/chars/bennu
 ```
 
 Then run the Ikemen copy headless, for example:
@@ -41,7 +46,7 @@ cd /path/to/ikemen_copy && xvfb-run -a -s "-screen 0 1152x672x24" ./Ikemen_GO -p
 ## How agents use it
 
 1. Copy the skill to a working directory. **Agents work in a copy and never edit the skill folder.**
-2. Read `SKILL.md`. Start from the working example, render it, and look at `out/keys_*.png` and `out/contact_sheet.png`.
+2. Read `SKILL.md`. Use the [art guide](docs/character-art.md), a turnaround and combat poses to plan the model. Check rendered key poses at match size before filling in the animation.
 3. For each move in the brief, write `moves/<name>.json`: key poses with bone rotations, timing, active ticks, optional follow-through `delay`, optional `launch` for rising moves.
 4. Render, look at the contact sheet, change one thing, compare. Pose with purpose: key the extremes first.
 5. For characters with wings, tails or other extra parts, write a character file (`reference/character.md`) and check the rig debug sheet.
@@ -57,6 +62,7 @@ cd /path/to/ikemen_copy && xvfb-run -a -s "-screen 0 1152x672x24" ./Ikemen_GO -p
 |---|---|
 | `SKILL.md` | The skill instructions for agents. |
 | `scripts/render.mjs` | Renders move JSON to indexed sprites, contact sheet, preview GIFs and `frames.json`. |
+| `scripts/readability.py` | Compare colored key poses with grayscale and silhouette at game scale. |
 | `scripts/rig_debug.mjs` | Skeleton overlay sheet for checking rigs and extra bone chains. |
 | `scripts/pack.mjs` | Packs an Ikemen GO character: SFF v2, AIR, and original minimal DEF/CMD/CNS. |
 | `scripts/check.mjs` | Quality checks: JSON validity, determinism, clipping, loop seams, hitboxes, packed character, launch states. |

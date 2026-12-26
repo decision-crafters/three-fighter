@@ -62,7 +62,7 @@ export function buildCharacter(model, bones, cfg, grad, makeOutline) {
 
   // ---------- body shaping: radial thickening around each bone, optional head collapse ----------
   const body = cfg.body ?? {};
-  if (body.thicken || body.collapseHead || body.colors) {
+  if (body.thicken || body.collapseHead || body.collapse || body.colors) {
     const meshes = [];
     model.traverse((o) => { if (o.isSkinnedMesh && !o.userData.isOutline) meshes.push(o); });
     const thicken = Object.entries(body.thicken ?? {}).map(([pat, f]) => [new RegExp(pat, 'i'), Array.isArray(f) ? f : [f, f, f]]);
@@ -73,11 +73,22 @@ export function buildCharacter(model, bones, cfg, grad, makeOutline) {
       const g = m.geometry;
       const si = g.attributes.skinIndex, sw = g.attributes.skinWeight, pos = g.attributes.position;
       if (!si || !sw) continue;
-      const inv = m.matrixWorld.clone().invert();
-      const centers = m.skeleton.bones.map((sb) => { const p = new T.Vector3(); sb.getWorldPosition(p); return p.applyMatrix4(inv); });
-      const headBone = findBone('head');
-      let headLocal = null;
-      if (headBone) { headLocal = new T.Vector3(); headBone.getWorldPosition(headLocal); headLocal.applyMatrix4(inv); }
+      const inv = m.bindMatrix.clone().invert();
+      // Vertex positions are in the bind pose. The loaded idle clip may already
+      // have moved the hands far from their original positions.
+      const centers = m.skeleton.boneInverses.map(matrix =>
+        new T.Vector3().setFromMatrixPosition(matrix.clone().invert()).applyMatrix4(inv));
+      const rules = [...(body.collapse ?? [])];
+      if (body.collapseHead) rules.unshift({ anchor: 'head', bones: '^head$', ...body.collapseHead });
+      // Cache the anchor in mesh space once per bone. Accessories retain full size.
+      const anchors = m.skeleton.bones.map(bone => {
+        const rule = rules.find(r => new RegExp(r.bones, 'i').test(bone.name));
+        if (!rule) return null;
+        const anchor = findBone(rule.anchor);
+        const index = m.skeleton.bones.indexOf(anchor);
+        if (index === -1) throw new Error('unknown collapse anchor: ' + rule.anchor);
+        return { center: centers[index], factor: rule.factor ?? 0.12 };
+      });
       const cols = colors.length ? new Float32Array(pos.count * 3) : null;
       const wp = new T.Vector3();
       for (let i = 0; i < pos.count; i++) {
@@ -86,12 +97,11 @@ export function buildCharacter(model, bones, cfg, grad, makeOutline) {
         const bIdx = si.getComponent(i, bk);
         const bName = m.skeleton.bones[bIdx].name;
         wp.fromBufferAttribute(pos, i); m.applyBoneTransform(i, wp); m.localToWorld(wp);
-        const collapse = body.collapseHead && headLocal && new RegExp(body.collapseHead.bones ?? '^head$', 'i').test(bName);
+        const collapse = anchors[bIdx];
         if (collapse) {
-          // shrink the human head INTO the skull in geometry space; the head bone keeps scale 1, so
-          // accessories attached to it are not shrunk (unlike the old head.scale = 0.001 hack)
-          const s = body.collapseHead.factor ?? 0.12;
-          pos.setXYZ(i, headLocal.x + (pos.getX(i) - headLocal.x) * s, headLocal.y + (pos.getY(i) - headLocal.y) * s, headLocal.z + (pos.getZ(i) - headLocal.z) * s);
+          const { center, factor } = collapse;
+          const point = new T.Vector3().fromBufferAttribute(pos, i).sub(center).multiplyScalar(factor).add(center);
+          pos.setXYZ(i, point.x, point.y, point.z);
         } else {
           const hit = thicken.find(([re]) => re.test(bName));
           if (hit) {
@@ -153,6 +163,47 @@ export function buildCharacter(model, bones, cfg, grad, makeOutline) {
       case 'box': return new T.BoxGeometry(s(p.size?.[0], 0.1), s(p.size?.[1], 0.1), s(p.size?.[2], 0.1));
       case 'cylinder': return new T.CylinderGeometry(s(p.radiusTop ?? p.radius, 0.03), s(p.radiusBottom ?? p.radius, 0.03), s(p.length, 0.1), p.segments ?? 8);
       case 'cone': { const L = s(p.length, 0.1); const g = new T.ConeGeometry(s(p.radius, 0.03), L, p.segments ?? 6); if (p.baseAtOrigin !== false) g.translate(0, -L / 2, 0); return g; }
+      case 'plume': {
+        // A curved, tapered feather with a raised ridge and bands of pigment.
+        // Runs down -Y. Rotate about X to fan it out behind the shoulder.
+        const length = s(p.length, 0.3), width = s(p.width, 0.1);
+        const bend = s(p.bend, 0.06), segments = 16;
+        if (!(length > 0 && width > 0) || (p.colors != null && (!Array.isArray(p.colors) || !p.colors.length))) {
+          throw new Error('plume requires positive length and width and at least one color');
+        }
+        const rings = Array.from({ length: segments + 1 }, (_, i) => {
+          const t = 1 - i / segments;
+          const radius = width * Math.sin(Math.PI * t) * (0.72 - 0.48 * t);
+          return new T.Vector2(radius, -length * t);
+        });
+        const g = new T.LatheGeometry(rings, 8);
+        const colors = [], pigment = (p.colors ?? [p.color]).map(col);
+        const pos = g.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const t = -pos.getY(i) / length;
+          const z = pos.getZ(i);
+          const tone = pigment[Math.min(pigment.length - 1, Math.floor(t * pigment.length))].clone();
+          if (z > 0.001 * width) tone.multiplyScalar(0.49);
+          if (Math.abs(pos.getX(i)) < width * 0.0001 && t < 0.98) tone.multiplyScalar(0.15);
+          colors.push(tone.r, tone.g, tone.b);
+          pos.setXYZ(i, pos.getX(i) * 0.23, pos.getY(i), z - 4 * bend * t * (1 - t));
+        }
+        g.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+        g.computeVertexNormals();
+        return g;
+      }
+      case 'profile': {
+        // The painter's horizontal axis is +Z (forward), vertical is +Y.
+        // Extrude towards the side camera (-X), keeping the origin at the back.
+        const points = p.points;
+        if (!Array.isArray(points) || points.length < 3 ||
+            !points.every(v => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite))) {
+          throw new Error('profile requires at least three [forward, up] points');
+        }
+        const shape = new T.Shape(points.map(([z, y]) => new T.Vector2(z * U, y * U)));
+        const g = new T.ExtrudeGeometry(shape, { depth: s(p.depth, 0.005), bevelEnabled: false });
+        return g.rotateY(-Math.PI / 2);
+      }
       case 'feather': {
         const L = s(p.length, 0.2), W = s(p.width, 0.06), th = p.thick ?? 0.24;
         const sh = new T.Shape();
@@ -169,14 +220,19 @@ export function buildCharacter(model, bones, cfg, grad, makeOutline) {
   }
   const extras = [];
   function addPart(parent, p) {
-    const mat = new T.MeshToonMaterial({ color: col(p.color), emissive: col(p.emissive ?? '#000000'), gradientMap: grad });
+    const mat = p.unlit ? new T.MeshBasicMaterial({ color: col(p.color) }) : new T.MeshToonMaterial({ color: col(p.color), emissive: col(p.emissive ?? '#000000'), gradientMap: grad });
     const mesh = new T.Mesh(geometry(p), mat);
+    if (mesh.geometry.hasAttribute('color')) {
+      mat.vertexColors = true;
+      mat.color.setHex(0xffffff);
+    }
     mesh.position.set(...(p.pos ?? [0, 0, 0]).map((v) => v * U));
     mesh.rotation.set(...(p.rot ?? [0, 0, 0]).map((v) => v * D));
     mesh.scale.set(...(p.scale ?? [1, 1, 1]));
     mesh.userData.keep = true;
     parent.add(mesh);
-    if (p.outline !== false) {
+    if (p.outline === false) mat.userData.outlineParameters = { visible: false };
+    else if (makeOutline) {
       const o = makeOutline(mesh);
       o.position.copy(mesh.position); o.rotation.copy(mesh.rotation); o.scale.copy(mesh.scale);
       parent.add(o);
@@ -201,7 +257,8 @@ export function buildCharacter(model, bones, cfg, grad, makeOutline) {
     mesh.quaternion.setFromUnitVectors(new T.Vector3(0, -1, 0), dir.clone().normalize());
     mesh.userData.keep = true;
     grp.add(mesh);
-    if (sl.outline !== false) { const o = makeOutline(mesh); o.position.copy(mesh.position); o.quaternion.copy(mesh.quaternion); grp.add(o); }
+    if (sl.outline === false) mesh.material.userData.outlineParameters = { visible: false };
+    else if (makeOutline) { const o = makeOutline(mesh); o.position.copy(mesh.position); o.quaternion.copy(mesh.quaternion); grp.add(o); }
     extras.push(mesh); report.parts++;
   }
 

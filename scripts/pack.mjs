@@ -28,6 +28,8 @@ const cdir = args.out ? path.join(path.resolve(String(args.out)), name) : path.j
 if (args.ikemen && !fs.existsSync(path.join(path.resolve(String(args.ikemen)), 'Ikemen_GO'))) console.warn(`warning: ${args.ikemen} does not look like an Ikemen GO install (no Ikemen_GO binary)`);
 
 const man = JSON.parse(fs.readFileSync(path.join(renderDir, 'frames.json'), 'utf8'));
+const scale = man.ikemen?.scale ?? 1;
+if (!Number.isFinite(scale) || scale <= 0) throw new Error('ikemen.scale must be a positive number');
 const idle = man.moves.find((m) => m.group === 0);
 if (!idle) { console.error('error: no rendered move with group 0 (idle). Render an idle move with "group": 0.'); process.exit(1); }
 
@@ -53,6 +55,10 @@ const push = (group, f) => sprites.push({ group, image: f.image, axisX: f.axis[0
 for (const mv of man.moves) for (const f of mv.frames) push(mv.group, f);
 // actions whose number differs from the sprite group get a copy of the sprites under the action number
 for (const [a, mv] of actionMoves) if (a !== mv.group) for (const f of mv.frames) push(a, f);
+if (man.ikemen?.portrait) {
+  if (sprites.some(s => s.group === 9000 && s.image === 0)) throw new Error('portrait conflicts with sprite 9000,0');
+  sprites.push({ group: 9000, image: 0, axisX: 0, axisY: 0, w: 25, h: 25, png: load({ sprite: man.ikemen.portrait }), pal: 0 });
+}
 const pal = man.palette.map((c) => [c[0], c[1], c[2]]);
 const sff = writeSff(sprites, [{ group: 1, item: 1, colors: pal }]);
 
@@ -110,7 +116,8 @@ function attackState({ action, mv }) {
     `[State ${action}, hit]`, 'type = HitDef', 'trigger1 = Time = 0', `attr = ${L ? 'A, SA' : 'S, NA'}`, `animtype = ${L ? 'Up' : 'Medium'}`, `damage = ${dmg}`, 'guardflag = MA', 'pausetime = 10,10',
     'sparkno = 2', 'sparkxy = -10,-70', 'hitsound = -1', 'guardsound = -1', 'ground.type = High', 'ground.slidetime = 12', 'ground.hittime = 15',
     `ground.velocity = ${L ? '-3.0, -8.5' : '-6'}`, `air.velocity = -3.0, -6`, ...(L ? ['fall = 1', 'fall.recover = 0'] : []), '',
-    `[State ${action}, end]`, 'type = ChangeState', 'trigger1 = AnimTime = 0', `trigger2 = ${L ? 'Time > ' + ((L.tick ?? 5) + 4) + ' && Pos Y >= 0 && Vel Y >= 0' : '0'}`, 'value = 0', 'ctrl = 1', '');
+    `[State ${action}, end]`, 'type = ChangeState', // AIR holds the final cel indefinitely. Exit grounded attacks by duration.
+    L ? `trigger1 = Time > ${(L.tick ?? 5) + 4} && Pos Y >= 0 && Vel Y >= 0` : `trigger1 = Time >= ${mv.frames.length}`, 'value = 0', 'ctrl = 1', '');
   return lines.join('\n');
 }
 
@@ -130,8 +137,8 @@ KO.echo = 0
 volume = 0
 
 [Size]
-xscale = 1
-yscale = 1
+xscale = ${scale}
+yscale = ${scale}
 ground.back = 16
 ground.front = 18
 air.back = 14

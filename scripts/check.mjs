@@ -74,6 +74,7 @@ if (args.char) {
   try {
     const sff = readSff(fs.readFileSync(path.join(cdir, `${name}.sff`)));
     const have = new Set(sff.sprites.map((s) => `${s.group},${s.image}`));
+    if (man.ikemen?.portrait) add(have.has('9000,0'), 'lifebar portrait present in SFF');
     const air = fs.readFileSync(path.join(cdir, `${name}.air`), 'latin1');
     const miss = new Set();
     for (const line of air.split('\n')) { const m = line.split(';')[0].trim().match(/^(-?\d+)\s*,\s*(-?\d+)\s*,/); if (m && +m[1] >= 0 && !have.has(`${+m[1]},${+m[2]}`)) miss.add(`${m[1]},${m[2]}`); }
@@ -94,6 +95,11 @@ if (args.char) {
     const cnsPath = path.join(cdir, name + '.cns');
     if (fs.existsSync(cnsPath)) {
       const cns = fs.readFileSync(cnsPath, 'latin1');
+      const scale = man.ikemen?.scale ?? 1;
+      for (const key of ['xscale', 'yscale']) {
+        const value = cns.split(/\r?\n/).find(line => line.startsWith(key + ' '))?.split('=')[1];
+        add(Number(value) === scale, 'packed ' + key + ' matches the render manifest', 'expected ' + scale);
+      }
       for (const mv of man.moves) if (mv.launch) {
         const acts = mv.action != null ? (Array.isArray(mv.action) ? mv.action : [mv.action]) : [mv.group];
         for (const a of acts) {

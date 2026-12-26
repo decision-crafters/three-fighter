@@ -37,7 +37,7 @@ Rotations of parts are `[rx, ry, rz]` in **degrees**.
 - `"toon"` (default without a character): one key light, 3 bands `[70, 150, 255]`. This is the v1 look.
 - `"cel"`: 3 bands `[52, 152, 255]` (deep shadow / mid / highlight), warm key light, orange rim light from behind and a dim purple fill.
 - Override any part: `"bands": [40, 140, 255]`, `"key": { "intensity": 2.0 }`, `"rim": { "color": "#ffaa38", "intensity": 1.2, "pos": [0.45, 1.35, -1.25] }`, `"fill": { "color": "#3a2848", "intensity": 0.3 }`. Set `"rim": null` to turn the rim off.
-- `--shading cel|toon` on the command line overrides the preset.
+- `--shading cel|toon|anime` on the command line overrides the preset.
 
 ## Pixel-art post-process
 
@@ -122,3 +122,42 @@ Sleeves: `{ "from": "lowerarm.r", "to": "hand.r", "radiusTop": 0.046, "radiusBot
 
 A key in a move can switch one effect on: `{ "tick": 6, "fx": "rise", "bones": { ... } }`. The effect stays on until a later key sets a different `fx` or `null`.
 `"attachAll": "^wing.*_tip$"` attaches the effect to every matching bone.
+
+## Side-view art and game scale
+
+See the [character art guide](../docs/character-art.md) for the visual checks and sources. These controls are optional.
+
+| Field | Meaning |
+|---|---|
+| `ikemen.scale` | Positive uniform CNS xscale and yscale, default 1. The sprite and AIR box coordinates remain in render pixels. |
+| `ikemen.portrait` | Optional [horizontal offset, vertical offset, square size] in render pixels from the idle head joint. Generates the 25 × 25 portrait at SFF 9000,0. Positive Y points down. |
+| `hurtbox.headHeight` | Distance in render pixels above the projected head joint for the upper hurtbox. Keeps high wings and raised fists from enlarging it. |
+| `shape: "plume"` | Curved 3D feather running down −Y. Set positive `length`, `width`, signed `bend` towards −Z and optional `colors` array from root to tip. Use `unlit: true` for painted colors. |
+| `groundBody` | Move the posed skin's lowest point to ground each tick. Excludes rigid accessories. Use when Ikemen controls jumps. Leave off for baked vertical travel. |
+| `hurtbox.torsoHalfWidth` | Horizontal padding in render pixels around the head, chest and hip centers. Use for wide wings or trails. Otherwise estimated from visible width. |
+| `body.collapse` | Array of rules such as `{"bones":"^handl$|^LeftHand","anchor":"handl","factor":0.12}`. Shrinks skin toward a bind-pose bone before fitting replacement geometry. The first matching rule wins. Existing collapseHead takes priority. |
+| `shape: "profile"` | Extrude a simple polygon of three or more `points` in [forward, up] pairs toward the camera along −X. The back starts at the part origin and `depth` defaults to 0.005. Uses the same units as other parts. |
+| `unlit` | Use a flat base color for a part. For stacked markings set outline to false and place each layer slightly closer to the camera. |
+
+One example of a gold fin attached to the head is shown below.
+
+```json
+{"attach":"head","shape":"profile","points":[[-0.14,0.14],[0,0.08],[0,0.04]],"depth":0.01,"color":"#ffce32","unlit":true,"outline":false}
+```
+
+## Anime lighting
+
+Use `"shading": {"preset":"anime"}` to combine hard lighting bands, screen-space ink and a warm directional Fresnel highlight. `--shading toon|cel|anime` temporarily replaces the character preset. The two original presets keep their mesh outlines. For the anime preset the renderer uses Three.js OutlineEffect instead. Parts marked `outline: false` skip that pass. The optional pixel outline still fills uninked outer edges after palette fitting.
+
+```json
+{
+  "shading": {
+    "preset": "anime",
+    "bands": [60, 140, 255],
+    "ink": {"thickness": 0.006, "color": "#100d26"},
+    "fresnel": {"color": "#ffbe47", "strength": 0.95}
+  }
+}
+```
+
+The rim applies to lit toon surfaces. Use `"fresnel": null` to disable it, or try a cyan color with a matching palette entry. Each band is a byte sampled with nearest filtering. The renderer uses a single directional key, a white ambient fill and no tone mapping for this preset. The ink thickness is in clip space. Start near 0.003 for larger output or 0.006 for Bennu's 320 × 240 frame. Judge lines at the final game scale.
