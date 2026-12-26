@@ -1,0 +1,20 @@
+{
+  "name": "uppercut",
+  "intent": "The opponent steps in close; the fighter dips low and drives the right fist up under the chin.",
+  "group": 220,
+  "loop": false,
+  "interp": "step",
+  "ticks": 20,
+  "active": [7, 10],
+  "hit_bones": ["handslot.r"],
+  "delay": { "lowerarm.r": 1, "hand.r": 2 },
+  "keys": [
+    { "tick": 0,  "phase": "guard", "bones": { "upperarm.r": [-35,0,0], "lowerarm.r": [-95,0,0], "upperarm.l": [-45,0,0], "lowerarm.l": [-100,0,0], "upperleg.l": [-25,0,0], "lowerleg.l": [20,0,0], "upperleg.r": [20,0,0], "lowerleg.r": [25,0,0] } },
+    { "tick": 3,  "phase": "dip", "bones": { "upperarm.r": [5,0,0], "lowerarm.r": [-70,0,0], "upperarm.l": [-40,0,0], "lowerarm.l": [-100,0,0], "upperleg.l": [-45,0,0], "lowerleg.l": [50,0,0], "upperleg.r": [30,0,0], "lowerleg.r": [50,0,0], "chest": [15,0,0], "spine": [8,0,0] }, "hips_move": [0, -0.1, 0] },
+    { "tick": 6,  "phase": "drive", "bones": { "upperarm.r": [-60,0,0], "lowerarm.r": [-70,0,0], "upperarm.l": [-45,0,0], "lowerarm.l": [-100,0,0], "upperleg.l": [-30,0,0], "lowerleg.l": [25,0,0], "upperleg.r": [20,0,0], "lowerleg.r": [25,0,0], "chest": [0,0,0] }, "hips_move": [0, -0.03, 0.04] },
+    { "tick": 8,  "phase": "contact", "bones": { "upperarm.r": [-90,0,0], "lowerarm.r": [-60,0,0], "upperarm.l": [-50,0,0], "lowerarm.l": [-100,0,0], "upperleg.l": [-20,0,0], "lowerleg.l": [10,0,0], "upperleg.r": [15,0,0], "lowerleg.r": [10,0,0], "chest": [-8,0,0], "spine": [-4,0,0] }, "hips_move": [0, 0.04, 0.06] },
+    { "tick": 11, "phase": "peak", "bones": { "upperarm.r": [-95,0,0], "lowerarm.r": [-65,0,0], "upperarm.l": [-50,0,0], "lowerarm.l": [-100,0,0], "chest": [-8,0,0] }, "hips_move": [0, 0.04, 0.06] },
+    { "tick": 13, "phase": "recover", "bones": { "upperarm.r": [-60,0,0], "lowerarm.r": [-85,0,0], "upperarm.l": [-45,0,0], "lowerarm.l": [-100,0,0], "upperleg.l": [-25,0,0], "lowerleg.l": [20,0,0], "upperleg.r": [20,0,0], "lowerleg.r": [25,0,0] } },
+    { "tick": 17, "phase": "guard", "bones": { "upperarm.r": [-35,0,0], "lowerarm.r": [-95,0,0], "upperarm.l": [-45,0,0], "lowerarm.l": [-100,0,0], "upperleg.l": [-25,0,0], "lowerleg.l": [20,0,0], "upperleg.r": [20,0,0], "lowerleg.r": [25,0,0] } }
+  ]
+}

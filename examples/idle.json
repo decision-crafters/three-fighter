@@ -1,0 +1,12 @@
+{
+  "name": "idle",
+  "intent": "The fighter waits in guard, breathing, weight rocking slightly.",
+  "group": 0,
+  "loop": true,
+  "interp": "linear",
+  "ticks": 32,
+  "keys": [
+    { "tick": 0,  "phase": "guard", "bones": { "upperarm.r": [-35,0,0], "lowerarm.r": [-95,0,0], "upperarm.l": [-45,0,0], "lowerarm.l": [-100,0,0], "upperleg.l": [-25,0,0], "lowerleg.l": [20,0,0], "upperleg.r": [20,0,0], "lowerleg.r": [25,0,0] } },
+    { "tick": 16, "phase": "inhale", "bones": { "upperarm.r": [-38,0,0], "lowerarm.r": [-95,0,0], "upperarm.l": [-48,0,0], "lowerarm.l": [-100,0,0], "upperleg.l": [-25,0,0], "lowerleg.l": [20,0,0], "upperleg.r": [20,0,0], "lowerleg.r": [25,0,0], "chest": [-2,0,0] }, "hips_move": [0, 0.012, 0] }
+  ]
+}

@@ -1,0 +1,6 @@
+node_modules/
+out/
+out_*/
+/moves/
+*.log
+__pycache__/

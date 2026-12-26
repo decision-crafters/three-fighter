@@ -1,0 +1,624 @@
+{
+  "name": "wing_slash",
+  "intent": "Bennu coils back, then slashes forward at full reach with a fiery gauntlet while flaring both wings wide.",
+  "group": 200,
+  "loop": false,
+  "interp": "step",
+  "ticks": 16,
+  "active": [
+    4,
+    7
+  ],
+  "hit_bones": [
+    "handr",
+    "lowerarmr"
+  ],
+  "hit_radius": 18,
+  "delay": {
+    "lowerarmr": 1,
+    "wingl_tip": 1,
+    "wingr_tip": 1,
+    "tail_tip": 2
+  },
+  "keys": [
+    {
+      "tick": 0,
+      "phase": "guard",
+      "bones": {
+        "chest": [
+          8,
+          -10,
+          0
+        ],
+        "head": [
+          -4,
+          8,
+          0
+        ],
+        "upperarmr": [
+          -36,
+          0,
+          -10
+        ],
+        "lowerarmr": [
+          -84,
+          0,
+          0
+        ],
+        "upperarml": [
+          -44,
+          0,
+          10
+        ],
+        "lowerarml": [
+          -90,
+          0,
+          0
+        ],
+        "upperlegl": [
+          -22,
+          0,
+          6
+        ],
+        "lowerlegl": [
+          28,
+          0,
+          0
+        ],
+        "upperlegr": [
+          16,
+          0,
+          -6
+        ],
+        "lowerlegr": [
+          22,
+          0,
+          0
+        ],
+        "wingl_shoulder": [
+          -48,
+          8,
+          10
+        ],
+        "wingl_mid": [
+          -38,
+          6,
+          6
+        ],
+        "wingl_tip": [
+          -28,
+          4,
+          4
+        ],
+        "wingr_shoulder": [
+          -48,
+          -8,
+          -10
+        ],
+        "wingr_mid": [
+          -38,
+          -6,
+          -6
+        ],
+        "wingr_tip": [
+          -28,
+          -4,
+          -4
+        ],
+        "tail_base": [
+          6,
+          0,
+          0
+        ],
+        "tail_tip": [
+          10,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "tick": 2,
+      "phase": "windup",
+      "bones": {
+        "chest": [
+          4,
+          -26,
+          0
+        ],
+        "head": [
+          -4,
+          22,
+          0
+        ],
+        "upperarmr": [
+          28,
+          -10,
+          -18
+        ],
+        "lowerarmr": [
+          -65,
+          0,
+          0
+        ],
+        "upperarml": [
+          -48,
+          10,
+          14
+        ],
+        "lowerarml": [
+          -90,
+          0,
+          0
+        ],
+        "upperlegl": [
+          -28,
+          0,
+          6
+        ],
+        "lowerlegl": [
+          36,
+          0,
+          0
+        ],
+        "upperlegr": [
+          22,
+          0,
+          -6
+        ],
+        "lowerlegr": [
+          30,
+          0,
+          0
+        ],
+        "wingl_shoulder": [
+          -58,
+          4,
+          8
+        ],
+        "wingl_mid": [
+          -50,
+          4,
+          6
+        ],
+        "wingl_tip": [
+          -42,
+          2,
+          4
+        ],
+        "wingr_shoulder": [
+          -58,
+          -4,
+          -8
+        ],
+        "wingr_mid": [
+          -50,
+          -4,
+          -6
+        ],
+        "wingr_tip": [
+          -42,
+          -2,
+          -4
+        ],
+        "tail_base": [
+          16,
+          0,
+          0
+        ],
+        "tail_tip": [
+          22,
+          0,
+          0
+        ]
+      },
+      "hips_move": [
+        0,
+        -0.02,
+        -0.03
+      ]
+    },
+    {
+      "tick": 4,
+      "phase": "slash_hit",
+      "fx": "slash",
+      "bones": {
+        "chest": [
+          16,
+          26,
+          0
+        ],
+        "head": [
+          -10,
+          -18,
+          0
+        ],
+        "upperarmr": [
+          -86,
+          6,
+          -6
+        ],
+        "lowerarmr": [
+          -10,
+          0,
+          0
+        ],
+        "upperarml": [
+          18,
+          -10,
+          16
+        ],
+        "lowerarml": [
+          -72,
+          0,
+          0
+        ],
+        "upperlegl": [
+          -36,
+          0,
+          6
+        ],
+        "lowerlegl": [
+          38,
+          0,
+          0
+        ],
+        "upperlegr": [
+          30,
+          0,
+          -6
+        ],
+        "lowerlegr": [
+          20,
+          0,
+          0
+        ],
+        "wingl_shoulder": [
+          14,
+          34,
+          24
+        ],
+        "wingl_mid": [
+          20,
+          26,
+          16
+        ],
+        "wingl_tip": [
+          18,
+          18,
+          10
+        ],
+        "wingr_shoulder": [
+          14,
+          -34,
+          -24
+        ],
+        "wingr_mid": [
+          20,
+          -26,
+          -16
+        ],
+        "wingr_tip": [
+          18,
+          -18,
+          -10
+        ],
+        "tail_base": [
+          -16,
+          0,
+          0
+        ],
+        "tail_tip": [
+          -20,
+          0,
+          0
+        ]
+      },
+      "hips_move": [
+        0,
+        -0.01,
+        0.08
+      ]
+    },
+    {
+      "tick": 7,
+      "phase": "follow",
+      "fx": "slash",
+      "bones": {
+        "chest": [
+          20,
+          32,
+          0
+        ],
+        "head": [
+          -12,
+          -22,
+          0
+        ],
+        "upperarmr": [
+          -74,
+          12,
+          -6
+        ],
+        "lowerarmr": [
+          -18,
+          0,
+          0
+        ],
+        "upperarml": [
+          24,
+          -10,
+          16
+        ],
+        "lowerarml": [
+          -72,
+          0,
+          0
+        ],
+        "upperlegl": [
+          -34,
+          0,
+          6
+        ],
+        "lowerlegl": [
+          36,
+          0,
+          0
+        ],
+        "upperlegr": [
+          28,
+          0,
+          -6
+        ],
+        "lowerlegr": [
+          22,
+          0,
+          0
+        ],
+        "wingl_shoulder": [
+          14,
+          34,
+          24
+        ],
+        "wingl_mid": [
+          20,
+          26,
+          16
+        ],
+        "wingl_tip": [
+          18,
+          18,
+          10
+        ],
+        "wingr_shoulder": [
+          14,
+          -34,
+          -24
+        ],
+        "wingr_mid": [
+          20,
+          -26,
+          -16
+        ],
+        "wingr_tip": [
+          18,
+          -18,
+          -10
+        ],
+        "tail_base": [
+          -10,
+          0,
+          0
+        ],
+        "tail_tip": [
+          -14,
+          0,
+          0
+        ]
+      },
+      "hips_move": [
+        0,
+        -0.01,
+        0.06
+      ]
+    },
+    {
+      "tick": 10,
+      "phase": "recover",
+      "bones": {
+        "chest": [
+          12,
+          6,
+          0
+        ],
+        "head": [
+          -6,
+          -4,
+          0
+        ],
+        "upperarmr": [
+          -50,
+          0,
+          -10
+        ],
+        "lowerarmr": [
+          -80,
+          0,
+          0
+        ],
+        "upperarml": [
+          -44,
+          0,
+          10
+        ],
+        "lowerarml": [
+          -90,
+          0,
+          0
+        ],
+        "upperlegl": [
+          -22,
+          0,
+          6
+        ],
+        "lowerlegl": [
+          28,
+          0,
+          0
+        ],
+        "upperlegr": [
+          16,
+          0,
+          -6
+        ],
+        "lowerlegr": [
+          22,
+          0,
+          0
+        ],
+        "wingl_shoulder": [
+          -48,
+          8,
+          10
+        ],
+        "wingl_mid": [
+          -38,
+          6,
+          6
+        ],
+        "wingl_tip": [
+          -28,
+          4,
+          4
+        ],
+        "wingr_shoulder": [
+          -48,
+          -8,
+          -10
+        ],
+        "wingr_mid": [
+          -38,
+          -6,
+          -6
+        ],
+        "wingr_tip": [
+          -28,
+          -4,
+          -4
+        ],
+        "tail_base": [
+          6,
+          0,
+          0
+        ],
+        "tail_tip": [
+          10,
+          0,
+          0
+        ]
+      },
+      "hips_move": [
+        0,
+        0,
+        0.02
+      ]
+    },
+    {
+      "tick": 13,
+      "phase": "guard",
+      "bones": {
+        "chest": [
+          8,
+          -10,
+          0
+        ],
+        "head": [
+          -4,
+          8,
+          0
+        ],
+        "upperarmr": [
+          -36,
+          0,
+          -10
+        ],
+        "lowerarmr": [
+          -84,
+          0,
+          0
+        ],
+        "upperarml": [
+          -44,
+          0,
+          10
+        ],
+        "lowerarml": [
+          -90,
+          0,
+          0
+        ],
+        "upperlegl": [
+          -22,
+          0,
+          6
+        ],
+        "lowerlegl": [
+          28,
+          0,
+          0
+        ],
+        "upperlegr": [
+          16,
+          0,
+          -6
+        ],
+        "lowerlegr": [
+          22,
+          0,
+          0
+        ],
+        "wingl_shoulder": [
+          -48,
+          8,
+          10
+        ],
+        "wingl_mid": [
+          -38,
+          6,
+          6
+        ],
+        "wingl_tip": [
+          -28,
+          4,
+          4
+        ],
+        "wingr_shoulder": [
+          -48,
+          -8,
+          -10
+        ],
+        "wingr_mid": [
+          -38,
+          -6,
+          -6
+        ],
+        "wingr_tip": [
+          -28,
+          -4,
+          -4
+        ],
+        "tail_base": [
+          6,
+          0,
+          0
+        ],
+        "tail_tip": [
+          10,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "action": 200
+}

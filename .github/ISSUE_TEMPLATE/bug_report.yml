@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in the skill does not work as described
+title: "[bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The command you ran and the full output or error.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Move JSON and character file
+      description: Paste the move JSON and character file that reproduce the problem. Do not attach ripped or copyrighted art.
+      render: json
+  - type: textarea
+    id: images
+    attributes:
+      label: Contact sheet or rig debug sheet
+      description: Drag the images here.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: node --version, three.js version, OS, and Ikemen GO version if it happens in game.
