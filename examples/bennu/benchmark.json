@@ -1,0 +1,15 @@
+{
+  "format": "fighter-profile/1",
+  "id": "bennu",
+  "folder": "bennu",
+  "engineName": "bennu",
+  "name": "Bennu",
+  "style": "Aerial launcher",
+  "combo": "low",
+  "comboTarget": 1,
+  "powerUp": "off",
+  "special": "Phoenix Rise",
+  "specialStates": [240],
+  "powerStates": [],
+  "poweredStates": []
+}
