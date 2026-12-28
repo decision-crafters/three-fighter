@@ -14,7 +14,7 @@ Both captures use Ikemen GO 1.0.0, the Training Room and Kung Fu Man. The redesi
 
 ## Shared fighter benchmark
 
-Use a trusted Character Engine checkout for the [shared benchmark](https://github.com/decision-crafters/character-engine/tree/main/benchmark). Copy [Bennu’s example profile](examples/bennu/benchmark.json) for each fighter. This example describes the current single launcher and no buff. Set the folder, internal name, style, combo target and actual state numbers. Preserve the file with the fighter source. The settings measure intent and never change the CPU's decisions.
+Use a trusted Character Engine checkout for the [shared benchmark](https://github.com/open-fighter-labs/character-engine/tree/main/benchmark). Copy [Bennu’s example profile](examples/bennu/benchmark.json) for each fighter. This example describes the current single launcher and no buff. Set the folder, internal name, style, combo target and actual state numbers. Preserve the file with the fighter source. The settings measure intent and never change the CPU's decisions.
 
 ```sh
 npm run benchmark -- check --engine ../character-engine --game ../ikemen --fighter out/chars/bennu --profile examples/bennu/benchmark.json
@@ -28,7 +28,7 @@ Use a trusted Linux game copy with stock KFM, Xvfb and FFmpeg. The minimal previ
 Needs Node.js 22+, Python 3 with Pillow, and Chrome/Chromium (`CHROME_PATH` if it is not at `/usr/bin/google-chrome`).
 
 ```bash
-git clone https://github.com/decision-crafters/three-fighter.git
+git clone https://github.com/open-fighter-labs/three-fighter.git
 cp -r three-fighter my-fighter && cd my-fighter   # work in a copy
 npm install
 
@@ -121,7 +121,7 @@ Characters packed by this skill use original minimal character files written by 
 
 ## Filing issues
 
-Please [open an issue](https://github.com/decision-crafters/three-fighter/issues) for bugs and feature requests. Use the bug or feature template.
+Please [open an issue](https://github.com/open-fighter-labs/three-fighter/issues) for bugs and feature requests. Use the bug or feature template.
 
 For a bug, include:
 
