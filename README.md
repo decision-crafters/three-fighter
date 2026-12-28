@@ -12,6 +12,17 @@ Both captures use Ikemen GO 1.0.0, the Training Room and Kung Fu Man. The redesi
 
 *Bennu (example character): idle, walk, Wing Slash and Phoenix Rise. Blue boxes are hurtboxes, red boxes are hitboxes.*
 
+## Shared fighter benchmark
+
+Use a trusted Character Engine checkout for the [shared benchmark](https://github.com/decision-crafters/character-engine/tree/main/benchmark). Copy [Bennu’s example profile](examples/bennu/benchmark.json) for each fighter. This example describes the current single launcher and no buff. Set the folder, internal name, style, combo target and actual state numbers. Preserve the file with the fighter source. The settings measure intent and never change the CPU's decisions.
+
+```sh
+npm run benchmark -- check --engine ../character-engine --game ../ikemen --fighter out/chars/bennu --profile examples/bennu/benchmark.json
+npm run benchmark -- run --engine ../character-engine --game ../ikemen --fighter out/chars/bennu --profile examples/bennu/benchmark.json --out out/bennu-review --record
+```
+
+Use a trusted Linux game copy with stock KFM, Xvfb and FFmpeg. The minimal preview pack can lack the standard throw poses. Resolve missing sprites in Character Engine before release. Review the entire report with the original logs. The adapter delegates to Character Engine and has no second scoring implementation.
+
 ## Quickstart
 
 Needs Node.js 22+, Python 3 with Pillow, and Chrome/Chromium (`CHROME_PATH` if it is not at `/usr/bin/google-chrome`).

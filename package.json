@@ -2,6 +2,7 @@
   "name": "three-fighter-skill",
   "private": true,
   "type": "module",
+  "scripts": { "benchmark": "node scripts/benchmark.mjs", "test:benchmark": "node --test tests/benchmark.test.mjs" },
   "description": "Headless three.js fighter sprite renderer for Ikemen GO (agent skill)",
   "dependencies": {
     "playwright-core": "^1.49.0",

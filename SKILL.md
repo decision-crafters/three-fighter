@@ -1,6 +1,6 @@
 ---
 name: three-fighter
-description: Render a 2D fighting-game character for Ikemen GO from a CC0 rigged 3D model with headless three.js (side camera, toon or cel shading, outline, optional pixel-art post-process), add data-defined bone chains and accessories (wings, tails, crests), use design sheets to guide modeling and animate it from move JSON keyframes, compute hitboxes from projected bones, pack an Ikemen character with original character files and check it.
+description: Render a 2D fighting-game character for Ikemen GO from a CC0 rigged 3D model with headless three.js (side camera, toon or cel shading, outline, optional pixel-art post-process), add data-defined bone chains and accessories (wings, tails, crests), use design sheets to guide modeling and animate it from move JSON keyframes, compute hitboxes from projected bones, pack an Ikemen character with original character files and benchmark it against Kung Fu Man using Character Engine.
 ---
 
 # Three-fighter: make a 3D-rendered fighter move
@@ -9,6 +9,10 @@ description: Render a 2D fighting-game character for Ikemen GO from a CC0 rigged
 
 For a new design or redesign, start with character art. For a move on an existing fighter, reuse its design and begin with pose references.
 You are the animator: you write each move as a JSON keyframe file, render it, look at the result, and revise.
+
+## Qualify playable exports
+
+Save one [combat profile](examples/bennu/benchmark.json) per character and preserve its intended low, medium or high combos and power-ups. Use off for no power mechanic. Map actual CNS state numbers. Keep that profile with returning characters. The single preview fight below is a visual smoke test. For a release, follow the [shared benchmark](README.md#shared-fighter-benchmark). Check all 63 required sprite IDs and visually test Kung Fu Man’s throw. Run ten CPU level-8 fights with five starts on each side through Character Engine. Review the footage, guard, recovery and signature behavior. Report gaps, preserve the evidence outside Git and pause after each requested fighter.
 
 ## When to use this
 
@@ -63,13 +67,13 @@ node scripts/check.mjs --render out --moves "moves/*.json" --char /path/to/ikeme
 Run the copy headless:
 
 ```bash
-cd /path/to/ikemen_copy && xvfb-run -a -s "-screen 0 1152x672x24" ./Ikemen_GO -p1 threef -p2 kfm -s stages/stage0.def -rounds 1 -p1.ai 8
+cd /path/to/ikemen_copy && xvfb-run -a -s "-screen 0 1152x672x24" ./Ikemen_GO -p1 threef -p2 kfm -s stages/stage0.def -rounds 1 -p1.ai 8 -p2.ai 8
 ```
 
 Capture an in-game screenshot (the Xvfb started by `xvfb-run` needs its auth file, so grab inside the same `xvfb-run`):
 
 ```bash
-cd /path/to/ikemen_copy && xvfb-run -a -s "-screen 0 1152x672x24" bash -c './Ikemen_GO -p1 threef -p2 kfm -s stages/stage0.def -rounds 1 -p1.ai 8 > /tmp/ikemen.log 2>&1 & pid=$!; sleep 14; ffmpeg -y -loglevel error -f x11grab -video_size 1152x672 -i "$DISPLAY" -frames:v 1 -update 1 /tmp/ingame.png; kill $pid'
+cd /path/to/ikemen_copy && xvfb-run -a -s "-screen 0 1152x672x24" bash -c './Ikemen_GO -p1 threef -p2 kfm -s stages/stage0.def -rounds 1 -p1.ai 8 -p2.ai 8 > /tmp/ikemen.log 2>&1 & pid=$!; sleep 14; ffmpeg -y -loglevel error -f x11grab -video_size 1152x672 -i "$DISPLAY" -frames:v 1 -update 1 /tmp/ingame.png; kill $pid'
 ```
 
 To see the attack land, record a clip instead of one frame: replace `-frames:v 1 -update 1 /tmp/ingame.png` with `-framerate 30 -t 30 /tmp/clip.mp4`, and use a longer sleep.
