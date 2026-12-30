@@ -22,16 +22,16 @@ export function command(argv) {
   });
   const mode = positionals[0];
   if (
-    !["check", "run"].includes(mode) ||
+    !["check", "smoke", "run"].includes(mode) ||
     positionals.length !== 1 ||
     !v.engine ||
     !v.game ||
     !v.fighter ||
     !v.profile ||
-    (mode === "run" && !v.out)
+    (mode !== "check" && !v.out)
   ) {
     throw Error(
-      "Use check|run --engine DIR --game DIR --fighter DIR --profile FILE [--out DIR --record --jobs N]",
+      "Use check|smoke|run --engine DIR --game DIR --fighter DIR --profile FILE [--out DIR --record --jobs N]",
     );
   }
   const cwd = resolve(v.engine);
@@ -51,11 +51,13 @@ export function command(argv) {
     "--fighter",
     resolve(v.fighter),
   ];
-  if (mode === "run") {
-    args.push("--out", resolve(v.out), "--jobs", v.jobs ?? "1");
+  if (mode !== "check") {
+    args.push("--out", resolve(v.out));
+    if (mode === "run") args.push("--jobs", v.jobs ?? "1");
+    else if (v.jobs) throw Error("--jobs applies to run only");
     if (v.record) args.push("--record");
   } else if (v.jobs || v.out || v.record)
-    throw Error("Capture settings apply to run only");
+    throw Error("Capture settings apply to smoke or run only");
   return { cwd, args };
 }
 

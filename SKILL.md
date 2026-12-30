@@ -10,9 +10,20 @@ description: Render a 2D fighting-game character for Ikemen GO from a CC0 rigged
 For a new design or redesign, start with character art. For a move on an existing fighter, reuse its design and begin with pose references.
 You are the animator: you write each move as a JSON keyframe file, render it, look at the result, and revise.
 
+## First opponent for every new fighter
+
+Default to **stock Kung Fu Man (`kfm`) first** for IKEMEN GO gameplay, including new bosses, variants and roster members. Test one fighter at a time. Solo artwork and motion review can come first.
+
+1. Run a static [FightCheck scan](https://github.com/open-fighter-labs/fightcheck) and inspect the 63 required sprite IDs, including the 11 throw IDs. Resolve missing poses and check anchors.
+2. With Kung Fu Man as P1 and the challenger as P2, check guard, damage, throw action 820, landing and return to control at center and near the edge.
+3. Run one clean CPU round with the challenger as P1 against Kung Fu Man. Use level 8 on both sides, Training Room and 99 seconds. Review it separately.
+4. Run ten fresh level-8 rounds with five starts per side. Keep losses and draws. No minimum wins. Review missing observations and warnings before moving to roster matchups. Certification is optional.
+
+If the creator explicitly requests another opponent for an early visual review, label it **preview only**. Leave untested checks pending. If stock KFM or IKEMEN GO is unavailable, report the gap without substituting another fighter. Keep KFM out of exported packs and story casts. Browser matches cannot satisfy desktop checks.
+
 ## Qualify playable exports
 
-Save one [combat profile](examples/bennu/benchmark.json) per character and preserve its intended low, medium or high combos and power-ups. Use off for no power mechanic. Map actual CNS state numbers. Keep that profile with returning characters. The single preview fight below is a visual smoke test. For a release, follow the [shared benchmark](README.md#shared-fighter-benchmark). Check all 63 required sprite IDs and visually test Kung Fu Man’s throw. Run ten CPU level-8 fights with five starts on each side through Character Engine. Review the footage, guard, recovery and signature behavior. Report gaps, preserve the evidence outside Git and pause after each requested fighter.
+Save one [combat profile](examples/bennu/benchmark.json) per character and preserve its intended low, medium or high combos and power-ups. Use off for no power mechanic. Map actual CNS state numbers. Keep that profile with returning characters. The screenshot example below is preview only. Use the shared `smoke` command for a completed first CPU round and `run` for the independent series. For a release, follow the [shared benchmark](README.md#shared-fighter-benchmark). Check all 63 required sprite IDs and visually test Kung Fu Man’s throw. Run ten CPU level-8 fights with five starts on each side through Character Engine. Review the footage, guard, recovery and signature behavior. Report gaps, preserve the evidence outside Git and pause after each requested fighter.
 
 ## When to use this
 

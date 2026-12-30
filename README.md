@@ -14,10 +14,15 @@ Both captures use Ikemen GO 1.0.0, the Training Room and Kung Fu Man. The redesi
 
 ## Shared fighter benchmark
 
+Stock Kung Fu Man is the first gameplay opponent for every new fighter. Follow the [testing order](SKILL.md#first-opponent-for-every-new-fighter). Run FightCheck and the controlled throw first. Use a Character Engine checkout with `benchmark smoke` support. Review the single round before the ten fresh rounds. Other requested opponents are for visual previews or later roster testing.
+
 Use a trusted Character Engine checkout for the [shared benchmark](https://github.com/open-fighter-labs/character-engine/tree/main/benchmark). Copy [Bennu’s example profile](examples/bennu/benchmark.json) for each fighter. This example describes the current single launcher and no buff. Set the folder, internal name, style, combo target and actual state numbers. Preserve the file with the fighter source. The settings measure intent and never change the CPU's decisions.
 
 ```sh
 npm run benchmark -- check --engine ../character-engine --game ../ikemen --fighter out/chars/bennu --profile examples/bennu/benchmark.json
+npm run benchmark -- smoke --engine ../character-engine --game ../ikemen --fighter out/chars/bennu --profile examples/bennu/benchmark.json --out out/bennu-first --record
+# Review out/bennu-first/review.html before starting the series
+
 npm run benchmark -- run --engine ../character-engine --game ../ikemen --fighter out/chars/bennu --profile examples/bennu/benchmark.json --out out/bennu-review --record
 ```
 
